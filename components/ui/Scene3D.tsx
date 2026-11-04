@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 
 /**
- * Interactive 3D core — a faceted cream icosahedron with an edge overlay and a
+ * Interactive 3D core: a faceted cream icosahedron with an edge overlay and a
  * thin orbital ring. Plain three.js (no react-three-fiber), loaded lazily on
  * the client so the server bundle stays clean.
  *
@@ -102,7 +102,7 @@ export function Scene3D({ className = "" }: { className?: string }) {
       ring2.rotation.set(Math.PI / 1.9, -0.6, 0.4);
       scene.add(ring2);
 
-      // Lighting — warm key, clay bounce, cool rim
+      // Lighting: warm key, clay bounce, cool rim
       scene.add(new THREE.AmbientLight(0x4a4139, 0.9));
 
       const key = new THREE.DirectionalLight(0xffe8cd, 0.75);
@@ -257,7 +257,7 @@ export function Scene3D({ className = "" }: { className?: string }) {
         }
       };
     })().catch((error) => {
-      // WebGL unavailable — the arch panel stays as a flat monogram, no crash.
+      // WebGL unavailable: the arch panel stays as a flat monogram, no crash.
       console.warn("Scene3D disabled:", error);
     });
 
@@ -272,7 +272,7 @@ export function Scene3D({ className = "" }: { className?: string }) {
       ref={hostRef}
       className={className}
       role="img"
-      aria-label="Interactive 3D object — drag to rotate"
+      aria-label="Interactive 3D object, drag to rotate"
     />
   );
 }

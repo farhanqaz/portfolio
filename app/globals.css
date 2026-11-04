@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /* ------------------------------------------------------------------ */
-/* Design tokens — warm editorial dark (reference: Derek portfolio)     */
+/* Design tokens: warm editorial dark (reference: Derek portfolio)     */
 /* ------------------------------------------------------------------ */
 @theme {
   --color-ink: #060606;
@@ -82,7 +82,7 @@ body {
   line-height: 0.9;
 }
 
-/* Reveal-on-scroll — progressive enhancement (visible without JS). */
+/* Reveal-on-scroll: progressive enhancement (visible without JS). */
 .reveal {
   opacity: 0;
   transform: translateY(16px);

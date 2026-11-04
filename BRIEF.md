@@ -1,9 +1,9 @@
-# BRIEF — Personal Portfolio Website (Next.js)
+# BRIEF, Personal Portfolio Website (Next.js)
 
 Build a modern, production-quality single-page portfolio for **Muhammad Farhan Hidayat**
 (GitHub: `farhanqaz`, LinkedIn: `muhammad-farhan-hidayat-25a09026b`).
 
-All content below is REAL data scraped from the owner's GitHub. Use it verbatim — do NOT invent
+All content below is REAL data scraped from the owner's GitHub. Use it verbatim, do NOT invent
 employers, job titles, employers' dates, degrees, or certifications. No fake testimonials, no fake
 metrics, no lorem ipsum. If a field is unknown, omit that section entirely.
 
@@ -24,8 +24,8 @@ Stack already installed (do not change versions, do not install new packages unl
 
 ## Projects (exact data)
 
-1. **RoundChain** — TypeScript + Rust (Soroban) + CSS
-   - Description: Trustless arisan (ROSCA) on Stellar Soroban — APAC hackathon MVP
+1. **RoundChain**, TypeScript + Rust (Soroban) + CSS
+   - Description: Trustless arisan (ROSCA) on Stellar Soroban, APAC hackathon MVP
    - Live: https://round-chain.vercel.app · Repo: https://github.com/farhanqaz/RoundChain · ⭐1
    - Highlights: on-chain rotating savings circles with collateral escrow (USDC locked at join),
      fair payout order via Fisher-Yates shuffle on Soroban PRNG, auto-start when circle is full,
@@ -35,7 +35,7 @@ Stack already installed (do not change versions, do not install new packages unl
      Real World Access track.
    - Languages breakdown: TypeScript 198,885 bytes · Rust 55,567 · CSS 20,523
 
-2. **DegenBroom** — TypeScript + CSS
+2. **DegenBroom**, TypeScript + CSS
    - Description: Sweep empty Solana token accounts and reclaim rent SOL
    - Live: https://degen-broom.vercel.app · Repo: https://github.com/farhanqaz/DegenBroom · ⭐1
    - Highlights: scans both the classic SPL Token program and Token-2022 in parallel, shows exactly how
@@ -44,7 +44,7 @@ Stack already installed (do not change versions, do not install new packages unl
      full fee breakdown shown before signing.
    - Languages breakdown: TypeScript 36,608 bytes · CSS 9,601
 
-3. **stellar-timelock-savings** — TypeScript + Rust (Soroban)
+3. **stellar-timelock-savings**, TypeScript + Rust (Soroban)
    - Description: Soroban time-locked savings vault on Stellar testnet
    - Live: https://stellar-timelock-savings.vercel.app · Repo: https://github.com/farhanqaz/stellar-timelock-savings · ⭐1
    - Highlights: self-custodied savings vault, deposit with a custom unlock timestamp, time-gated
@@ -53,15 +53,15 @@ Stack already installed (do not change versions, do not install new packages unl
      `CBBAMKDRCAXZOLG4MWWSUN5VQVSOHDEVOBR2XYJIXKUUZT32JC5JMJ55` and Testnet
      `CBDKF3AXX3WA4N4GKCLGACG6L7JFTG7JJWQNXEASD63SCRLF2J7KRIUA`.
 
-4. **authority-surface-ops-skill** — Shell (14,086 bytes)
-   - Description: Live on-chain admin surface ops skill for Solana AI Kit — mint/freeze/metadata/upgrade
+4. **authority-surface-ops-skill**, Shell (14,086 bytes)
+   - Description: Live on-chain admin surface ops skill for Solana AI Kit, mint/freeze/metadata/upgrade
      authorities, multisig pre-sign, drift detection
    - Repo: https://github.com/farhanqaz/authority-surface-ops-skill
 
-5. **Web-Galery** — PHP
+5. **Web-Galery**, PHP
    - A PHP web photo gallery. Repo: https://github.com/farhanqaz/Web-Galery · ⭐1
 
-6. **nirvana-infinity** — TypeScript
+6. **nirvana-infinity**, TypeScript
    - Live: https://nirvana-infinity.vercel.app · Repo: https://github.com/farhanqaz/nirvana-infinity
 
 ## Skills to display (only these, grouped honestly)
@@ -77,18 +77,18 @@ Stack already installed (do not change versions, do not install new packages unl
 
 ## Page structure (single page, sticky nav with anchor links)
 
-1. `Hero` — name, one-line pitch, availability chip ("Open to internships & collabs"), CTA buttons
+1. `Hero`, name, one-line pitch, availability chip ("Open to internships & collabs"), CTA buttons
    (View Projects / GitHub / LinkedIn), subtle animated background (CSS grid + radial glow, no images).
-2. `Stats` strip — 10 public repos · 93 commits (2026) · 4 live deployments · 5 languages.
-3. `About` — 2 short paragraphs, honest: cyber-security student, self-taught builder shipping on-chain
+2. `Stats` strip, 10 public repos · 93 commits (2026) · 4 live deployments · 5 languages.
+3. `About`, 2 short paragraphs, honest: cyber-security student, self-taught builder shipping on-chain
    products, focus on verifiable trust and self-custody.
-4. `Projects` — cards grid (featured: RoundChain and DegenBroom larger). Each card: name, tagline,
+4. `Projects`, cards grid (featured: RoundChain and DegenBroom larger). Each card: name, tagline,
    tags, 2–4 bullets of highlights, live + repo links. Hover lift/glow.
-5. `Skills` — grouped tags with category label.
-6. `Education` — Rekayasa Keamanan Siber, D4, Semester 1, Magelang. Timeline style, single entry.
-7. `Contact` — big CTA with GitHub and LinkedIn buttons, plus mailto placeholder that must be
+5. `Skills`, grouped tags with category label.
+6. `Education`, Rekayasa Keamanan Siber, D4, Semester 1, Magelang. Timeline style, single entry.
+7. `Contact`, big CTA with GitHub and LinkedIn buttons, plus mailto placeholder that must be
    `hello@farhanqaz.dev` marked clearly as `// TODO: ganti email` in a code comment only (not visible text).
-8. `Footer` — © 2026 Muhammad Farhan Hidayat, "Built with Next.js".
+8. `Footer`, © 2026 Muhammad Farhan Hidayat, "Built with Next.js".
 
 ## Design direction
 
@@ -96,20 +96,20 @@ Stack already installed (do not change versions, do not install new packages unl
   (`#1e1e26`), text `#e7e7ee` / muted `#8b8b9a`.
 - Accent: emerald→cyan gradient (`#34d399` → `#22d3ee`) for text gradient and glow.
 - Typography: use `next/font` with Google fonts **Inter** (body) + **JetBrains Mono** (labels/numbers).
-  Monospace uppercase micro-labels with letter-spacing for section eyebrows (`01 — PROJECTS`).
+  Monospace uppercase micro-labels with letter-spacing for section eyebrows (`01, PROJECTS`).
 - Generous whitespace, max-width 1120px container, rounded-2xl cards, 12px grid gaps.
-- Subtle reveal-on-scroll via a small `useInView` IntersectionObserver hook (client component) —
+- Subtle reveal-on-scroll via a small `useInView` IntersectionObserver hook (client component) ,
   no animation libraries.
 - Fully responsive: 1 column mobile, 2–3 columns desktop; nav collapses to a simple menu button.
 - Accessibility: semantic landmarks, visible focus rings, `aria-label` on icon links, contrast ≥ 4.5:1.
-- Metadata in `app/layout.tsx`: title "Muhammad Farhan Hidayat — Cyber Security & On-chain Builder",
+- Metadata in `app/layout.tsx`: title "Muhammad Farhan Hidayat, Cyber Security & On-chain Builder",
   description, Open Graph, keywords.
 
 ## Implementation requirements
 
 - `app/page.tsx` composes section components from `components/` (one file per section, plus
   `components/ui/` helpers if useful). Keep TypeScript strict-clean.
-- Centralise content in `data/site.ts` (typed) so the owner can edit one file — projects array,
+- Centralise content in `data/site.ts` (typed) so the owner can edit one file, projects array,
   skills groups, stats, links.
 - Replace the default `app/globals.css` Tailwind setup: keep Tailwind v4 `@import "tailwindcss";` and
   add `@theme` tokens for the palette above. Delete default template styles/classes from `page.tsx`.

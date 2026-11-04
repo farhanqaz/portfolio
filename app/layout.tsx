@@ -14,9 +14,9 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
-const title = "Muhammad Farhan Hidayat — Web3 Enthusiast & On-chain Builder";
+const title = "Muhammad Farhan Hidayat | Web3 Enthusiast & On-chain Builder";
 const description =
-  "Muhammad Farhan Hidayat (farhanqaz) — self-taught developer shipping self-custodial products on Stellar Soroban and Solana.";
+  "Muhammad Farhan Hidayat (farhanqaz), self-taught developer shipping self-custodial products on Stellar Soroban and Solana.";
 
 export const metadata: Metadata = {
   title,

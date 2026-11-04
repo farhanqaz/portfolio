@@ -17,7 +17,7 @@ export function Hero() {
 
             <Reveal delay={80}>
               <p className="mt-8 max-w-sm text-[15px] leading-relaxed text-muted">
-                This is Farhan —{" "}
+                This is Farhan, {" "}
                 <span className="text-fg">{site.role}</span>. I turn blockchain
                 ideas into products people can actually sign.
               </p>

@@ -63,7 +63,7 @@ export function Background() {
                       ) : null}
                     </div>
                     <p className="mt-1 text-[14px] text-muted">
-                      {item.program} — {item.programEn}
+                      {item.program} ({item.programEn})
                     </p>
                     <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.14em] text-dim">
                       {[item.degree, item.period, item.status, item.nim ? `NIM ${item.nim}` : null]

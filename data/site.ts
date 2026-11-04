@@ -1,5 +1,5 @@
 // Single source of truth for all site content.
-// Edit this file to update the portfolio — no other file needs changing for copy.
+// Edit this file to update the portfolio. No other file needs changing for copy.
 
 export type LinkItem = { label: string; href: string };
 
@@ -83,8 +83,10 @@ export const stats = [
   { value: "5", label: "Languages" },
 ];
 
-export const aboutStatement =
-  "I turn complex on-chain ideas into shipped products — rules enforced in public, keys that never leave your wallet, and every fee or risk shown before you sign.";
+export const aboutStatement = {
+  lead: "I turn complex on-chain ideas into shipped products.",
+  tail: "Rules sit in public, keys never leave your wallet, and every fee or risk shows up before you sign.",
+};
 
 export const aboutParagraphs: string[] = [
   "Self-taught developer, formally trained in cybersecurity. I fast-track my growth through hands-on bootcamps and community projects rather than waiting for a syllabus.",
@@ -92,8 +94,8 @@ export const aboutParagraphs: string[] = [
 ];
 
 export const focusPoints = [
-  "Verifiable trust — rules enforced in public on-chain",
-  "Self-custody — keys stay with the user",
+  "Verifiable trust: rules enforced in public on-chain",
+  "Self-custody: keys stay with the user",
   "Security-first by study and by practice",
 ];
 
@@ -103,7 +105,7 @@ export const projects: Project[] = [
   {
     slug: "roundchain",
     name: "RoundChain",
-    tagline: "Trustless arisan (ROSCA) on Stellar Soroban — APAC hackathon MVP",
+    tagline: "Trustless arisan (ROSCA) on Stellar Soroban, APAC hackathon MVP",
     tags: ["Stellar", "Soroban", "Rust", "TypeScript"],
     highlights: [
       "Collateral escrow in USDC locked at join; payout order drawn by a Fisher–Yates shuffle on the Soroban PRNG.",
@@ -114,7 +116,7 @@ export const projects: Project[] = [
     repo: "https://github.com/farhanqaz/RoundChain",
     stars: 1,
     context:
-      "APAC Stellar Hackathon (Rise In × Stellar Development Foundation) — Local Finance & Real World Access track",
+      "APAC Stellar Hackathon (Rise In × Stellar Development Foundation), Local Finance & Real World Access track",
   },
   {
     slug: "degenbroom",
@@ -203,7 +205,7 @@ export const experience: ExperienceEntry[] = [
     company: "Universitas Teknologi Digital Indonesia",
     kind: "Magang · Internship",
     summary:
-      "Internship programme at UTDI — a separate track from the Build on Stellar bootcamp.",
+      "Internship programme at UTDI, a separate track from the Build on Stellar bootcamp.",
   },
 ];
 
@@ -213,7 +215,7 @@ export const education: EducationEntry[] = [
     program: "Cybersecurity Engineering",
     programEn: "Bachelor of Applied Science (S1 Terapan)",
     degree: "S1 Terapan",
-    period: "Sep 2026 — Sep 2030",
+    period: "Sep 2026 to Sep 2030",
     status: "Semester 1",
     nim: "2626214026",
     current: true,
@@ -228,13 +230,13 @@ export const education: EducationEntry[] = [
     program: "Rekayasa Perangkat Lunak",
     programEn: "Software Engineering",
     degree: "Vocational Diploma",
-    period: "2021 — 2024",
+    period: "2021 to 2024",
   },
 ];
 
 export const certifications: Certification[] = [
   { title: "Build on Stellar Bootcamp Certificate" },
   { title: "Web3 University Tour" },
-  { title: "Mancer Work Trial — Token Distribution Protocol", issuer: "Mancer" },
+  { title: "Mancer Work Trial: Token Distribution Protocol", issuer: "Mancer" },
   { title: "AWS Certifications", issuer: "Amazon Web Services" },
 ];

@@ -26,7 +26,7 @@ export function Nav() {
         <a
           href="#top"
           className="text-[15px] font-medium tracking-tight text-fg"
-          aria-label={`${site.name} — back to top`}
+          aria-label={`${site.name}, back to top`}
         >
           {site.wordmark}
         </a>

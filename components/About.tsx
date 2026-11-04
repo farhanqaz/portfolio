@@ -14,8 +14,8 @@ export function About() {
             id="about-title"
             className="mx-auto mt-8 max-w-4xl text-balance text-center text-[26px] font-normal leading-[1.25] tracking-[-0.02em] text-fg sm:text-[38px] sm:leading-[1.22] lg:text-[44px]"
           >
-            {aboutStatement.split(" — ")[0]}{" "}
-            <span className="text-dim">— {aboutStatement.split(" — ")[1]}</span>
+            {aboutStatement.lead}{" "}
+            <span className="text-dim">{aboutStatement.tail}</span>
           </h2>
         </Reveal>
 

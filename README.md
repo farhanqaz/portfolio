@@ -1,8 +1,8 @@
-# Muhammad Farhan Hidayat — Portfolio
+# Muhammad Farhan Hidayat Portfolio
 
 A single-page personal portfolio built with **Next.js 16 (App Router)**,
 **React 19**, **TypeScript**, and **Tailwind CSS v4**. Dark theme only, no UI
-kit or animation libraries — just inline SVG icons and CSS.
+kit or animation libraries. Just inline SVG icons and CSS.
 
 ## Run it
 

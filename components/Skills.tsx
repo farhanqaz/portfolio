@@ -12,7 +12,7 @@ export function Skills() {
                 Skills
               </h2>
               <p className="mt-6 max-w-xs text-[22px] font-normal leading-[1.3] tracking-[-0.02em] text-fg sm:text-[26px]">
-                The stack behind the work — studied, shipped, or both.
+                The stack behind the work: studied, shipped, or both.
               </p>
             </div>
           </Reveal>

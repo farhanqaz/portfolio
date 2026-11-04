@@ -27,7 +27,7 @@ function WorkRow({ project, index }: { project: Project; index: number }) {
         href={href}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label={`${project.name} — open ${
+        aria-label={`${project.name}, open ${
           project.live ? "live site" : "repository"
         } in a new tab`}
         className="group grid gap-4 py-8 transition-colors sm:grid-cols-[auto_1fr_auto] sm:items-start sm:gap-8 sm:py-10"
