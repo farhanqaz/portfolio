@@ -22,7 +22,7 @@ export function Contact() {
             </div>
 
             <div className="relative">
-              <p className="eyebrow">05 — Contact</p>
+              <p className="eyebrow">07 — Contact</p>
               <h2
                 id="contact-title"
                 className="mx-auto mt-4 max-w-2xl text-3xl font-bold tracking-tight text-fg sm:text-5xl"

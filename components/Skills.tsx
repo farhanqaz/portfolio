@@ -8,7 +8,7 @@ export function Skills() {
       <div className="mx-auto max-w-[1120px] px-5 py-16 sm:px-8 sm:py-24">
         <Reveal>
           <SectionHeading
-            index="03"
+            index="04"
             eyebrow="Skills"
             title="The stack I actually use"
             description="Grouped honestly — what I've studied, what I've shipped with, and the tooling in between."

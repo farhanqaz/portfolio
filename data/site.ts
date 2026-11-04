@@ -36,19 +36,44 @@ export type Stat = {
   label: string;
 };
 
+export type EducationEntry = {
+  institution: string;
+  program: string;
+  programEn: string;
+  degree: string;
+  period: string;
+  status?: string;
+  nim?: string;
+  coursework?: string[];
+  current?: boolean;
+};
+
+export type ExperienceEntry = {
+  role: string;
+  company: string;
+  period: string;
+  duration: string;
+  location?: string;
+  summary: string;
+};
+
+export type Certification = {
+  title: string;
+  issuer?: string;
+};
+
 export const site = {
   name: "Muhammad Farhan Hidayat",
   monogram: "MF",
   handle: "farhanqaz",
-  role: "Cyber Security & On-chain Builder",
-  location: "Magelang, Indonesia",
-  locationNote: "border of Yogyakarta",
+  role: "Web3 Enthusiast & On-chain Builder",
+  location: "Magelang Tengah, Jawa Tengah",
+  locationNote: "Indonesia",
   bio: "Hi Lets Connect",
   pitch:
-    "Cyber-security student shipping real on-chain products — trustless finance on Stellar Soroban and Solana, built around verifiable trust and self-custody.",
+    "Self-taught developer passionate about Web3 and blockchain — shipping trustless finance on Stellar Soroban and Solana, built around verifiable trust and self-custody.",
   availability: "Open to internships & collabs",
-  // TODO: ganti email
-  email: "hello@farhanqaz.dev",
+  email: "farhanhidayatqaz@gmail.com",
   links: {
     github: "https://github.com/farhanqaz",
     linkedin:
@@ -58,6 +83,7 @@ export const site = {
 
 export const navLinks: LinkItem[] = [
   { label: "About", href: "#about" },
+  { label: "Experience", href: "#experience" },
   { label: "Projects", href: "#projects" },
   { label: "Skills", href: "#skills" },
   { label: "Education", href: "#education" },
@@ -72,8 +98,8 @@ export const stats: Stat[] = [
 ];
 
 export const aboutParagraphs: string[] = [
-  "I'm a Cyber Security Engineering student (D4) based in Magelang, on the border of Yogyakarta, Indonesia. My coursework covers network observation and enumeration, Wireshark and nmap labs, and the fundamentals of social engineering — the attacker's playbook, studied so I can build defensively.",
-  "Alongside my studies I'm a self-taught builder shipping real on-chain products. I care about verifiable trust and self-custody: contracts that enforce the rules in public, keys that never leave your wallet, and fees and risks shown before you sign anything. My recent work spans Stellar Soroban (Rust) and Solana.",
+  "I'm a self-taught developer passionate about Web3 and blockchain technology, driven by curiosity and a strong building mindset. I fast-track my growth through hands-on bootcamps and community projects — from a Build on Stellar bootcamp to hackathon MVPs shipped on Soroban and Solana.",
+  "Formally I'm studying Cybersecurity Engineering (Bachelor of Applied Science) at Politeknik Artificial Intelligence Budi Mulia Dua, after a Software Engineering diploma at SMK Muhammadiyah 1 Muntilan. My coursework covers network observation and enumeration, Wireshark and nmap labs, and the fundamentals of social engineering — the attacker's playbook, studied so I can build defensively.",
 ];
 
 export const projects: Project[] = [
@@ -222,17 +248,61 @@ export const skillGroups: SkillGroup[] = [
   },
 ];
 
-export const education = {
-  program: "Rekayasa Keamanan Siber",
-  programEn: "Cyber Security Engineering",
-  degree: "D4",
-  semester: "Semester 1",
-  nim: "2626214026",
-  location: "Magelang, Indonesia",
-  note: "Coursework includes Rekayasa Sosial & Pengantar Keamanan Siber.",
-} as const;
-
-export const coursework = [
-  "Rekayasa Sosial",
-  "Pengantar Keamanan Siber",
+export const education: EducationEntry[] = [
+  {
+    institution: "Politeknik Artificial Intelligence Budi Mulia Dua (PLAI BMD)",
+    program: "Cybersecurity Engineering",
+    programEn: "Bachelor of Applied Science (S1 Terapan)",
+    degree: "S1 Terapan",
+    period: "Sep 2026 – Sep 2030",
+    status: "Semester 1",
+    nim: "2626214026",
+    current: true,
+    coursework: [
+      "Pengantar Keamanan Siber",
+      "Rekayasa Sosial",
+      "Observasi Jaringan Dasar",
+    ],
+  },
+  {
+    institution: "SMK Muhammadiyah 1 Muntilan",
+    program: "Rekayasa Perangkat Lunak",
+    programEn: "Software Engineering",
+    degree: "Vocational Diploma",
+    period: "2021 – 2024",
+    current: false,
+  },
 ];
+
+export const experience: ExperienceEntry[] = [
+  {
+    role: "Food Server",
+    company: "Pengilon",
+    period: "Oct 2025 – Apr 2026",
+    duration: "7 months",
+    location: "Daerah Istimewa Yogyakarta, Indonesia",
+    summary:
+      "Guest-facing service role alongside studies — order handling, service flow, and working under peak-hour pressure.",
+  },
+  {
+    role: "Intern",
+    company: "Holiday Inn Resort Batam",
+    period: "Oct 2024 – Apr 2025",
+    duration: "7 months",
+    location: "Batam, Indonesia",
+    summary:
+      "Hospitality internship in a resort operation — service standards, teamwork, and attention to detail.",
+  },
+];
+
+export const certifications: Certification[] = [
+  {
+    title: "Build on Stellar Bootcamp",
+    issuer: "Universitas Teknologi Digital Indonesia",
+  },
+  { title: "Web3 University Tour" },
+  { title: "Mancer Work Trial: Token Distribution Protocol", issuer: "Mancer" },
+  { title: "AWS Certifications", issuer: "Amazon Web Services" },
+];
+
+export const topSkills = ["Stellar Soroban", "TypeScript"];

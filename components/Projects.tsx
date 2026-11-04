@@ -124,7 +124,7 @@ export function Projects() {
       <div className="mx-auto max-w-[1120px] px-5 py-20 sm:px-8 sm:py-28">
         <Reveal>
           <SectionHeading
-            index="02"
+            index="03"
             eyebrow="Projects"
             title="Shipped, not just studied"
             description="Real products on Stellar Soroban and Solana — from trustless savings circles to reclaiming locked rent SOL."
