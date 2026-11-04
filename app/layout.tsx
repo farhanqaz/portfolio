@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { Instrument_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({
-  variable: "--font-inter",
+const instrument = Instrument_Sans({
+  variable: "--font-instrument",
   subsets: ["latin"],
   display: "swap",
 });
@@ -14,18 +14,18 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
+const title = "Muhammad Farhan Hidayat — Web3 Enthusiast & On-chain Builder";
 const description =
-  "Muhammad Farhan Hidayat (farhanqaz) — Cyber Security Engineering student and on-chain builder shipping trustless finance on Stellar Soroban and Solana.";
+  "Muhammad Farhan Hidayat (farhanqaz) — self-taught developer shipping self-custodial products on Stellar Soroban and Solana.";
 
 export const metadata: Metadata = {
-  title:
-    "Muhammad Farhan Hidayat — Cyber Security & On-chain Builder",
+  title,
   description,
   keywords: [
     "Muhammad Farhan Hidayat",
     "farhanqaz",
-    "Cyber Security Engineering",
-    "Rekayasa Keamanan Siber",
+    "Web3 developer",
+    "Cybersecurity Engineering",
     "Stellar Soroban",
     "Solana",
     "Rust",
@@ -38,34 +38,25 @@ export const metadata: Metadata = {
   creator: "Muhammad Farhan Hidayat",
   openGraph: {
     type: "website",
-    title:
-      "Muhammad Farhan Hidayat — Cyber Security & On-chain Builder",
+    title,
     description,
     siteName: "Muhammad Farhan Hidayat",
     locale: "en_US",
   },
-  twitter: {
-    card: "summary_large_image",
-    title:
-      "Muhammad Farhan Hidayat — Cyber Security & On-chain Builder",
-    description,
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
+  twitter: { card: "summary_large_image", title, description },
+  robots: { index: true, follow: true },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      className={`${instrument.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col">
+      <body className="flex min-h-full flex-col bg-ink text-fg">
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-surface focus:px-4 focus:py-2 focus:text-sm focus:text-fg focus:ring-2 focus:ring-accent"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-cream focus:px-4 focus:py-2 focus:text-sm focus:text-ink"
         >
           Skip to content
         </a>

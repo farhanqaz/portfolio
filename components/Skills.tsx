@@ -1,56 +1,43 @@
 import { skillGroups } from "@/data/site";
-import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
 
 export function Skills() {
   return (
     <section id="skills" aria-labelledby="skills-title" className="scroll-mt-24">
-      <div className="mx-auto max-w-[1120px] px-5 py-16 sm:px-8 sm:py-24">
-        <Reveal>
-          <SectionHeading
-            index="04"
-            eyebrow="Skills"
-            title="The stack I actually use"
-            description="Grouped honestly — what I've studied, what I've shipped with, and the tooling in between."
-            id="skills-title"
-          />
-        </Reveal>
+      <div className="mx-auto max-w-[1240px] px-5 py-24 sm:px-8 sm:py-32">
+        <div className="grid gap-12 lg:grid-cols-[0.55fr_1.45fr] lg:gap-16">
+          <Reveal>
+            <div className="border-t border-line pt-6">
+              <h2 id="skills-title" className="eyebrow text-fg">
+                Skills
+              </h2>
+              <p className="mt-6 max-w-xs text-[22px] font-normal leading-[1.3] tracking-[-0.02em] text-fg sm:text-[26px]">
+                The stack behind the work — studied, shipped, or both.
+              </p>
+            </div>
+          </Reveal>
 
-        <div className="grid gap-3 md:grid-cols-2">
-          {skillGroups.map((group, i) => (
-            <Reveal
-              key={group.label}
-              delay={i * 60}
-              className={
-                i === skillGroups.length - 1 ? "md:col-span-2" : undefined
-              }
-            >
-              <div className="h-full rounded-2xl border border-line bg-surface p-6 transition-colors hover:border-accent/30 sm:p-7">
-                <div className="mb-4 flex items-center gap-3">
-                  <span className="font-mono text-xs text-accent">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-fg">
-                    {group.label}
-                  </h3>
-                  <span
-                    aria-hidden="true"
-                    className="h-px flex-1 bg-gradient-to-r from-line to-transparent"
-                  />
+          <Reveal delay={100}>
+            <dl className="grid gap-x-10 gap-y-10 sm:grid-cols-2">
+              {skillGroups.map((group) => (
+                <div key={group.label} className="border-t border-line pt-5">
+                  <dt className="eyebrow">{group.label}</dt>
+                  <dd className="mt-4">
+                    <ul className="space-y-2">
+                      {group.skills.map((skill) => (
+                        <li
+                          key={skill}
+                          className="text-[15px] leading-relaxed text-fg/90"
+                        >
+                          {skill}
+                        </li>
+                      ))}
+                    </ul>
+                  </dd>
                 </div>
-                <ul className="flex flex-wrap gap-2">
-                  {group.skills.map((skill) => (
-                    <li
-                      key={skill}
-                      className="rounded-lg border border-line bg-ink/60 px-3 py-1.5 text-sm text-fg/90 transition-colors hover:border-accent-2/40 hover:text-fg"
-                    >
-                      {skill}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </Reveal>
-          ))}
+              ))}
+            </dl>
+          </Reveal>
         </div>
       </div>
     </section>

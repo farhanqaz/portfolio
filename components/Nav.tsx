@@ -1,118 +1,111 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { site, navLinks } from "@/data/site";
-import { CloseIcon, GitHubIcon, MenuIcon } from "@/components/ui/Icons";
+import { navLinks, site } from "@/data/site";
 
 export function Nav() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
+    const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Lock body scroll while the mobile menu is open.
-  useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [open]);
-
   return (
     <header
-      className={`sticky top-0 z-50 border-b transition-colors duration-300 ${
+      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-500 ${
         scrolled
-          ? "border-line/80 bg-ink/80 backdrop-blur-md"
-          : "border-transparent bg-transparent"
+          ? "border-b border-line/70 bg-ink/85 backdrop-blur-md"
+          : "border-b border-transparent"
       }`}
     >
-      <nav
-        aria-label="Primary"
-        className="mx-auto flex h-16 max-w-[1120px] items-center justify-between px-5 sm:px-8"
-      >
+      <div className="mx-auto flex h-16 max-w-[1240px] items-center justify-between px-5 sm:h-20 sm:px-8">
         <a
           href="#top"
-          className="group flex items-center gap-3"
+          className="text-[15px] font-medium tracking-tight text-fg"
           aria-label={`${site.name} — back to top`}
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-accent to-accent-2 font-mono text-sm font-bold text-ink shadow-[0_0_24px_-6px_rgba(52,211,153,0.7)]">
-            {site.monogram}
-          </span>
-          <span className="hidden font-mono text-sm tracking-wide text-fg sm:block">
-            {site.handle}
-          </span>
+          {site.wordmark}
         </a>
 
-        <div className="hidden items-center gap-1 md:flex">
-          {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="rounded-lg px-3 py-2 text-sm text-muted transition-colors hover:bg-white/5 hover:text-fg"
-            >
-              {link.label}
-            </a>
-          ))}
+        <nav aria-label="Primary" className="hidden md:block">
+          <ul className="flex items-center gap-8">
+            {navLinks.map((link) => (
+              <li key={link.href}>
+                <a
+                  href={link.href}
+                  className="text-[13px] text-muted transition-colors hover:text-fg"
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div className="flex items-center gap-3">
           <a
-            href={site.links.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="GitHub profile (opens in a new tab)"
-            className="ml-2 flex h-9 w-9 items-center justify-center rounded-lg border border-line text-muted transition-colors hover:border-accent/50 hover:text-fg"
+            href={`mailto:${site.email}`}
+            className="hidden items-center gap-2 rounded-full bg-cream px-4 py-2 text-[13px] font-medium text-ink transition-opacity hover:opacity-85 sm:inline-flex"
           >
-            <GitHubIcon className="h-[18px] w-[18px]" />
+            Contact
+            <span
+              aria-hidden="true"
+              className="h-1.5 w-1.5 rounded-full bg-clay"
+            />
           </a>
+
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-line text-fg md:hidden"
+          >
+            <span aria-hidden="true" className="relative block h-2 w-4">
+              <span
+                className={`absolute left-0 block h-px w-4 bg-current transition-transform duration-300 ${
+                  open ? "top-1 rotate-45" : "top-0"
+                }`}
+              />
+              <span
+                className={`absolute left-0 block h-px w-4 bg-current transition-transform duration-300 ${
+                  open ? "top-1 -rotate-45" : "top-2"
+                }`}
+              />
+            </span>
+          </button>
         </div>
+      </div>
 
-        <button
-          type="button"
-          onClick={() => setOpen((v) => !v)}
-          aria-expanded={open}
-          aria-controls="mobile-menu"
-          aria-label={open ? "Close menu" : "Open menu"}
-          className="flex h-10 w-10 items-center justify-center rounded-lg border border-line text-fg transition-colors hover:border-accent/50 md:hidden"
-        >
-          {open ? (
-            <CloseIcon className="h-5 w-5" />
-          ) : (
-            <MenuIcon className="h-5 w-5" />
-          )}
-        </button>
-      </nav>
-
-      {/* Mobile menu */}
       <div
         id="mobile-menu"
-        className={`overflow-hidden border-t border-line bg-ink/95 backdrop-blur-md transition-[max-height,opacity] duration-300 md:hidden ${
-          open ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
-        }`}
+        hidden={!open}
+        className="border-t border-line bg-ink px-5 pb-6 pt-2 md:hidden"
       >
-        <div className="flex flex-col gap-1 px-5 py-4">
+        <ul className="flex flex-col">
           {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              onClick={() => setOpen(false)}
-              className="rounded-lg px-3 py-2.5 text-sm text-muted transition-colors hover:bg-white/5 hover:text-fg"
-            >
-              {link.label}
-            </a>
+            <li key={link.href}>
+              <a
+                href={link.href}
+                onClick={() => setOpen(false)}
+                className="block border-b border-line/60 py-3.5 text-lg tracking-tight text-fg"
+              >
+                {link.label}
+              </a>
+            </li>
           ))}
-          <a
-            href={site.links.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-1 flex items-center gap-2 rounded-lg border border-line px-3 py-2.5 text-sm text-fg"
-          >
-            <GitHubIcon className="h-4 w-4" />
-            GitHub
-          </a>
-        </div>
+        </ul>
+        <a
+          href={`mailto:${site.email}`}
+          className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-cream px-4 py-2.5 text-sm font-medium text-ink"
+        >
+          {site.email}
+        </a>
       </div>
     </header>
   );

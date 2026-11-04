@@ -1,91 +1,119 @@
-import { site } from "@/data/site";
-import {
-  ArrowUpRightIcon,
-  GitHubIcon,
-  LinkedInIcon,
-  MapPinIcon,
-} from "@/components/ui/Icons";
+import { site, tools, heroTags } from "@/data/site";
+import { Reveal } from "@/components/ui/Reveal";
 
 export function Hero() {
   return (
-    <section
-      id="top"
-      aria-label="Introduction"
-      className="relative overflow-hidden"
-    >
-      {/* Animated background: radial glows + grid, no images */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <div className="absolute -top-40 left-1/2 h-[520px] w-[520px] -translate-x-1/2 rounded-full bg-accent/15 blur-[140px] animate-drift" />
-        <div className="absolute -right-24 top-24 h-[380px] w-[380px] rounded-full bg-accent-2/15 blur-[130px] animate-pulse-glow" />
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(30,30,38,0.55)_1px,transparent_1px),linear-gradient(to_bottom,rgba(30,30,38,0.55)_1px,transparent_1px)] bg-[size:56px_56px] [mask-image:radial-gradient(ellipse_60%_55%_at_50%_35%,black,transparent)]" />
-      </div>
+    <section id="top" aria-label="Introduction" className="pt-28 sm:pt-36">
+      <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
+        <div className="grid items-start gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+          {/* Left: oversized greeting, pitch, meta */}
+          <div className="lg:pt-6">
+            <Reveal>
+              <h1 className="display text-[19vw] leading-[0.82] sm:text-[13vw] lg:text-[10.5rem]">
+                {site.greeting}
+              </h1>
+            </Reveal>
 
-      <div className="relative mx-auto flex max-w-[1120px] flex-col items-start px-5 pb-20 pt-16 sm:px-8 sm:pb-28 sm:pt-24">
-        <div className="animate-float">
-          <div className="rounded-full bg-gradient-to-br from-accent to-accent-2 p-[2px] shadow-[0_0_50px_-14px_rgba(34,211,238,0.8)]">
-            <div className="flex h-20 w-20 items-center justify-center rounded-full bg-ink">
-              <span className="font-mono text-2xl font-bold tracking-tight text-gradient">
-                {site.monogram}
+            <Reveal delay={80}>
+              <p className="mt-8 max-w-sm text-[15px] leading-relaxed text-muted">
+                This is Farhan —{" "}
+                <span className="text-fg">{site.role}</span>. I turn blockchain
+                ideas into products people can actually sign.
+              </p>
+            </Reveal>
+
+            <Reveal delay={140}>
+              <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">
+                <a
+                  href="#work"
+                  className="inline-flex items-center gap-2 rounded-full bg-cream px-5 py-2.5 text-sm font-medium text-ink transition-opacity hover:opacity-85"
+                >
+                  See the work
+                  <span aria-hidden="true">&#8595;</span>
+                </a>
+                <a
+                  href={site.links.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-sm text-muted underline-offset-4 hover:text-fg hover:underline"
+                >
+                  GitHub
+                </a>
+                <a
+                  href={site.links.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-sm text-muted underline-offset-4 hover:text-fg hover:underline"
+                >
+                  LinkedIn
+                </a>
+              </div>
+            </Reveal>
+
+            <Reveal delay={200}>
+              <div className="mt-12 sm:mt-20">
+                <p className="eyebrow">Tools I build with</p>
+                <ul className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
+                  {tools.map((tool) => (
+                    <li
+                      key={tool}
+                      className="font-mono text-[11px] uppercase tracking-[0.14em] text-dim"
+                    >
+                      {tool}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </Reveal>
+          </div>
+
+          {/* Right: arched panel with monogram + floating discipline pills */}
+          <Reveal delay={120} className="relative mx-auto w-full max-w-[400px]">
+            <div className="relative">
+              <div className="grain relative aspect-[3/4] overflow-hidden rounded-t-[999px] rounded-b-[28px] border border-line/80 bg-[radial-gradient(120%_85%_at_50%_0%,#1c1712_0%,#0d0b09_55%,#070606_100%)]">
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 flex items-end justify-center"
+                >
+                  <span className="display select-none pb-10 text-[10rem] leading-none text-cream/[0.14]">
+                    {site.monogram}
+                  </span>
+                </div>
+                <div className="absolute inset-x-0 bottom-0 flex items-center justify-between px-6 pb-5">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-dim">
+                    {site.handle}
+                  </span>
+                  <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-dim">
+                    {site.location}
+                  </span>
+                </div>
+              </div>
+
+              {/* Floating pills, mirroring the reference composition */}
+              <span className="absolute -left-2 top-[18%] rounded-full border border-line bg-ink/90 px-3.5 py-1.5 text-[11px] tracking-tight text-cream backdrop-blur-sm sm:-left-6">
+                {heroTags[0]}
+              </span>
+              <span className="absolute -right-1 top-[45%] rounded-full border border-line bg-ink/90 px-3.5 py-1.5 text-[11px] tracking-tight text-cream backdrop-blur-sm sm:-right-5">
+                {heroTags[1]}
+              </span>
+              <span className="absolute -left-1 bottom-[22%] rounded-full border border-line bg-ink/90 px-3.5 py-1.5 text-[11px] tracking-tight text-cream backdrop-blur-sm sm:-left-4">
+                {heroTags[2]}
               </span>
             </div>
-          </div>
-        </div>
 
-        <div className="mt-8 inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-3.5 py-1.5">
-          <span className="relative flex h-2 w-2">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
-          </span>
-          <span className="font-mono text-xs tracking-wide text-accent">
-            {site.availability}
-          </span>
-        </div>
-
-        <h1 className="mt-6 max-w-4xl text-balance text-4xl font-bold leading-[1.05] tracking-tight sm:text-6xl">
-          {site.name}
-        </h1>
-
-        <p className="mt-4 font-mono text-sm text-muted sm:text-base">
-          <span className="text-gradient">{site.role}</span>
-          <span className="mx-3 text-muted/60" aria-hidden="true">·</span>
-          <span className="inline-flex items-center gap-1.5">
-            <MapPinIcon className="h-4 w-4 text-muted" />
-            {site.location}
-          </span>
-        </p>
-
-        <p className="mt-6 max-w-2xl text-pretty text-base leading-relaxed text-muted sm:text-lg">
-          {site.pitch}
-        </p>
-
-        <div className="mt-9 flex flex-wrap items-center gap-3">
-          <a
-            href="#projects"
-            className="group inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-accent to-accent-2 px-5 py-3 text-sm font-semibold text-ink transition-transform hover:-translate-y-0.5"
-          >
-            View Projects
-            <ArrowUpRightIcon className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </a>
-          <a
-            href={site.links.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="GitHub profile (opens in a new tab)"
-            className="inline-flex items-center gap-2 rounded-xl border border-line bg-surface px-5 py-3 text-sm font-semibold text-fg transition-colors hover:border-accent/50"
-          >
-            <GitHubIcon className="h-4 w-4" />
-            GitHub
-          </a>
-          <a
-            href={site.links.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="LinkedIn profile (opens in a new tab)"
-            className="inline-flex items-center gap-2 rounded-xl border border-line bg-surface px-5 py-3 text-sm font-semibold text-fg transition-colors hover:border-accent/50"
-          >
-            <LinkedInIcon className="h-4 w-4" />
-            LinkedIn
-          </a>
+            <div className="mt-5 flex items-center justify-between rounded-full border border-line px-4 py-2.5">
+              <span className="flex items-center gap-2 text-[12px] text-muted">
+                <span
+                  aria-hidden="true"
+                  className="h-1.5 w-1.5 rounded-full bg-cream"
+                />
+                {site.availability}
+              </span>
+              <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-dim">
+                2026
+              </span>
+            </div>
+          </Reveal>
         </div>
       </div>
     </section>

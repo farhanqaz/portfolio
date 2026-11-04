@@ -1,12 +1,9 @@
 import { Nav } from "@/components/Nav";
 import { Hero } from "@/components/Hero";
-import { Stats } from "@/components/Stats";
 import { About } from "@/components/About";
-import { Experience } from "@/components/Experience";
-import { Projects } from "@/components/Projects";
+import { Work } from "@/components/Work";
 import { Skills } from "@/components/Skills";
-import { Education } from "@/components/Education";
-import { Certifications } from "@/components/Certifications";
+import { Background } from "@/components/Background";
 import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
 
@@ -16,13 +13,10 @@ export default function Home() {
       <Nav />
       <main id="main" className="flex-1">
         <Hero />
-        <Stats />
         <About />
-        <Experience />
-        <Projects />
+        <Work />
         <Skills />
-        <Education />
-        <Certifications />
+        <Background />
         <Contact />
       </main>
       <Footer />
