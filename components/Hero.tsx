@@ -1,5 +1,6 @@
 import { site, tools, heroTags } from "@/data/site";
 import { Reveal } from "@/components/ui/Reveal";
+import { Scene3D } from "@/components/ui/Scene3D";
 
 export function Hero() {
   return (
@@ -71,14 +72,8 @@ export function Hero() {
           <Reveal delay={120} className="relative mx-auto w-full max-w-[400px]">
             <div className="relative">
               <div className="grain relative aspect-[3/4] overflow-hidden rounded-t-[999px] rounded-b-[28px] border border-line/80 bg-[radial-gradient(120%_85%_at_50%_0%,#1c1712_0%,#0d0b09_55%,#070606_100%)]">
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0 flex items-end justify-center"
-                >
-                  <span className="display select-none pb-10 text-[10rem] leading-none text-cream/[0.14]">
-                    {site.monogram}
-                  </span>
-                </div>
+                {/* Interactive 3D core */}
+                <Scene3D className="absolute inset-x-3 bottom-14 top-12 z-10" />
                 <div className="absolute inset-x-0 bottom-0 flex items-center justify-between px-6 pb-5">
                   <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-dim">
                     {site.handle}
@@ -90,13 +85,13 @@ export function Hero() {
               </div>
 
               {/* Floating pills, mirroring the reference composition */}
-              <span className="absolute -left-2 top-[18%] rounded-full border border-line bg-ink/90 px-3.5 py-1.5 text-[11px] tracking-tight text-cream backdrop-blur-sm sm:-left-6">
+              <span className="absolute z-20 -left-2 top-[18%] rounded-full border border-line bg-ink/90 px-3.5 py-1.5 text-[11px] tracking-tight text-cream backdrop-blur-sm sm:-left-6">
                 {heroTags[0]}
               </span>
-              <span className="absolute -right-1 top-[45%] rounded-full border border-line bg-ink/90 px-3.5 py-1.5 text-[11px] tracking-tight text-cream backdrop-blur-sm sm:-right-5">
+              <span className="absolute z-20 -right-1 top-[45%] rounded-full border border-line bg-ink/90 px-3.5 py-1.5 text-[11px] tracking-tight text-cream backdrop-blur-sm sm:-right-5">
                 {heroTags[1]}
               </span>
-              <span className="absolute -left-1 bottom-[22%] rounded-full border border-line bg-ink/90 px-3.5 py-1.5 text-[11px] tracking-tight text-cream backdrop-blur-sm sm:-left-4">
+              <span className="absolute z-20 -left-1 bottom-[22%] rounded-full border border-line bg-ink/90 px-3.5 py-1.5 text-[11px] tracking-tight text-cream backdrop-blur-sm sm:-left-4">
                 {heroTags[2]}
               </span>
             </div>
@@ -110,7 +105,7 @@ export function Hero() {
                 {site.availability}
               </span>
               <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-dim">
-                2026
+                drag to rotate
               </span>
             </div>
           </Reveal>
