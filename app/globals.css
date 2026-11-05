@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /* ------------------------------------------------------------------ */
-/* Design tokens: cold terminal palette (cyber + web3)                 */
+/* Design tokens: electric blue terminal palette (cyber + web3)        */
 /* ------------------------------------------------------------------ */
 @theme inline {
   --color-ink: #04070a;
@@ -10,7 +10,7 @@
   --color-fg: #e3edf0;
   --color-muted: #93a5ac;
   --color-dim: #6f838a;
-  --color-accent: #63f0c0;
+  --color-accent: #4d9dff;
   --color-signal: #ff6a5a;
 
   --font-sans: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;

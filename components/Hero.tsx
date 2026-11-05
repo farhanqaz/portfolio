@@ -12,7 +12,7 @@ export function Hero() {
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_right,rgba(99,240,192,0.055)_1px,transparent_1px),linear-gradient(to_bottom,rgba(99,240,192,0.055)_1px,transparent_1px)] bg-[size:72px_72px] [mask-image:radial-gradient(ellipse_75%_55%_at_50%_0%,black,transparent_78%)]"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_right,rgba(77,157,255,0.06)_1px,transparent_1px),linear-gradient(to_bottom,rgba(77,157,255,0.06)_1px,transparent_1px)] bg-[size:72px_72px] [mask-image:radial-gradient(ellipse_75%_55%_at_50%_0%,black,transparent_78%)]"
       />
       <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
         <div className="grid items-start gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
@@ -97,7 +97,7 @@ export function Hero() {
           {/* Right: arched panel with monogram + floating discipline pills */}
           <Reveal delay={120} className="relative mx-auto w-full max-w-[400px]">
             <div className="relative">
-              <div className="relative aspect-[3/4] overflow-hidden rounded-t-[999px] rounded-b-[28px] border border-accent/15 bg-[radial-gradient(120%_85%_at_50%_0%,#0e2429_0%,#081114_55%,#04070a_100%)]">
+              <div className="relative aspect-[3/4] overflow-hidden rounded-t-[999px] rounded-b-[28px] border border-accent/15 bg-[radial-gradient(120%_85%_at_50%_0%,#0b1a2b_0%,#070f18_55%,#04070a_100%)]">
                 {/* Interactive 3D core */}
                 <Scene3D className="absolute inset-x-3 bottom-14 top-12 z-10" />
                 <div className="absolute inset-x-0 bottom-0 flex items-center justify-between px-6 pb-5">

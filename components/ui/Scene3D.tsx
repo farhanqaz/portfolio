@@ -1,11 +1,12 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import type { Mesh } from "three";
 
 /**
- * Interactive 3D core: a faceted steel icosahedron with an edge overlay and a
- * thin orbital ring. Plain three.js (no react-three-fiber), loaded lazily on
- * the client so the server bundle stays clean.
+ * Interactive 3D core: three nested metal rings spinning on separate axes,
+ * plus two thin orbital lines. Plain three.js (no react-three-fiber), loaded
+ * lazily on the client so the server bundle stays clean.
  *
  * Interaction: pointer parallax + drag to spin (with inertia). The loop pauses
  * when the element is offscreen or the tab is hidden, and all motion is
@@ -32,7 +33,7 @@ export function Scene3D({ className = "" }: { className?: string }) {
       const scene = new THREE.Scene();
       const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
 
-      camera.position.set(0, 0, 6.45);
+      camera.position.set(0, 0, 6.05);
 
       const renderer = new THREE.WebGLRenderer({
         alpha: true,
@@ -60,34 +61,35 @@ export function Scene3D({ className = "" }: { className?: string }) {
       scene.add(group);
       const scaleTarget = new THREE.Vector3(1, 1, 1);
 
-      // Faceted core
-      const geometry = new THREE.IcosahedronGeometry(1.18, 2);
-      const material = new THREE.MeshStandardMaterial({
-        color: 0x39464a,
-        roughness: 0.18,
-        metalness: 0.95,
-        flatShading: true,
-        envMapIntensity: 0.9,
-        emissive: 0x0d3a30,
+      // Three interlocking chain links, the object is a link in a chain
+      const linkGeometry = new THREE.TorusGeometry(0.66, 0.105, 26, 120);
+      const linkMaterial = new THREE.MeshStandardMaterial({
+        color: 0xb9c8da,
+        roughness: 0.15,
+        metalness: 0.96,
+        envMapIntensity: 1.0,
+        emissive: 0x0a1f33,
         emissiveIntensity: 0.55,
       });
-      const core = new THREE.Mesh(geometry, material);
-      group.add(core);
 
-      // Edge overlay
-      const edgeGeometry = new THREE.EdgesGeometry(geometry);
-      const edgeMaterial = new THREE.LineBasicMaterial({
-        color: 0xefe7dc,
-        transparent: true,
-        opacity: 0.22,
-      });
-      const edges = new THREE.LineSegments(edgeGeometry, edgeMaterial);
-      group.add(edges);
+      const links: Mesh[] = [];
+      const linkSetup = [
+        { x: -0.72, rot: [0, 0.5, 0] as [number, number, number] },
+        { x: 0, rot: [Math.PI / 2, 0.5, 0] as [number, number, number] },
+        { x: 0.72, rot: [0, 0.5, 0] as [number, number, number] },
+      ];
+      for (const setup of linkSetup) {
+        const link = new THREE.Mesh(linkGeometry, linkMaterial);
+        link.position.x = setup.x;
+        link.rotation.set(...setup.rot);
+        group.add(link);
+        links.push(link);
+      }
 
       // Thin orbital ring
       const ringGeometry = new THREE.TorusGeometry(1.62, 0.0035, 3, 180);
       const ringMaterial = new THREE.MeshBasicMaterial({
-        color: 0x63f0c0,
+        color: 0x4d9dff,
         transparent: true,
         opacity: 0.5,
       });
@@ -96,7 +98,7 @@ export function Scene3D({ className = "" }: { className?: string }) {
       scene.add(ring);
 
       const ringMaterial2 = new THREE.MeshBasicMaterial({
-        color: 0x63f0c0,
+        color: 0x4d9dff,
         transparent: true,
         opacity: 0.2,
       });
@@ -105,14 +107,14 @@ export function Scene3D({ className = "" }: { className?: string }) {
       ring2.rotation.set(Math.PI / 1.9, -0.6, 0.4);
       scene.add(ring2);
 
-      // Lighting: cool key, mint bounce, blue rim
+      // Lighting: cool key, blue bounce, pale rim
       scene.add(new THREE.AmbientLight(0x30393d, 0.9));
 
       const key = new THREE.DirectionalLight(0xd6ecff, 0.8);
       key.position.set(2.4, 2.6, 3);
       scene.add(key);
 
-      const bounce = new THREE.PointLight(0x2ad9a5, 4.5, 12, 2);
+      const bounce = new THREE.PointLight(0x2f7dff, 5, 12, 2);
       bounce.position.set(-2.2, -1.6, 1.6);
       scene.add(bounce);
 
@@ -120,7 +122,7 @@ export function Scene3D({ className = "" }: { className?: string }) {
       rim.position.set(-2.5, 1.2, -3);
       scene.add(rim);
 
-      const backGlow = new THREE.PointLight(0x63f0c0, 9, 9, 2);
+      const backGlow = new THREE.PointLight(0x4d9dff, 9, 9, 2);
       backGlow.position.set(0.6, -0.4, -2.4);
       scene.add(backGlow);
 
@@ -133,7 +135,7 @@ export function Scene3D({ className = "" }: { className?: string }) {
         camera.aspect = aspect;
         // Pull the camera back on tall/narrow viewports so the core keeps
         // clear of the arch curve instead of being clipped by it.
-        camera.position.z = aspect < 1 ? 7.4 : 6.45;
+        camera.position.z = aspect < 1 ? 7.0 : 6.05;
         camera.updateProjectionMatrix();
       };
       resize();
@@ -217,13 +219,20 @@ export function Scene3D({ className = "" }: { className?: string }) {
         current.y += (pointer.y - current.y) * 0.045;
 
         if (!reduceMotion) {
-          group.rotation.y += 0.0022 + spin.y;
-          group.rotation.x = current.y * 0.32 + spin.x;
-          core.position.y = Math.sin(t) * 0.045;
+          group.rotation.y += 0.0016 + spin.y;
+          group.rotation.x = current.y * 0.28 + spin.x;
+          group.position.y = Math.sin(t) * 0.05;
+
+          // Precession: tilt each ring on an axis that is actually visible,
+          // spinning a torus about its own axis would look static.
+          links[0].rotation.z = Math.sin(t * 0.7) * 0.22;
+          links[1].rotation.z = Math.sin(t * 0.62 + 1.1) * 0.22;
+          links[2].rotation.z = Math.sin(t * 0.8 + 2.2) * 0.22;
+
           ring.rotation.z += 0.0009;
           ring2.rotation.z -= 0.0006;
         }
-        group.rotation.z = -current.x * 0.12;
+        group.rotation.z = -0.16 - current.x * 0.12;
 
         const targetScale = hovering ? 1.045 : 1;
         scaleTarget.setScalar(targetScale);
@@ -260,10 +269,8 @@ export function Scene3D({ className = "" }: { className?: string }) {
         host.removeEventListener("pointerleave", onPointerLeave);
         window.removeEventListener("pointerup", onPointerUp);
 
-        geometry.dispose();
-        material.dispose();
-        edgeGeometry.dispose();
-        edgeMaterial.dispose();
+        linkGeometry.dispose();
+        linkMaterial.dispose();
         ringGeometry.dispose();
         ringMaterial.dispose();
         ringMaterial2.dispose();
