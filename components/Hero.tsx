@@ -1,6 +1,7 @@
 import { site, tools, heroTags } from "@/data/site";
 import { Reveal } from "@/components/ui/Reveal";
 import { Scene3D } from "@/components/ui/Scene3D";
+import { Magnetic } from "@/components/ui/Magnetic";
 
 export function Hero() {
   return (
@@ -25,13 +26,15 @@ export function Hero() {
 
             <Reveal delay={140}>
               <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">
-                <a
-                  href="#work"
-                  className="inline-flex items-center gap-2 rounded-full bg-cream px-5 py-2.5 text-sm font-medium text-ink transition-opacity hover:opacity-85"
-                >
-                  See the work
-                  <span aria-hidden="true">&#8595;</span>
-                </a>
+                <Magnetic strength={7}>
+                  <a
+                    href="#work"
+                    className="inline-flex items-center gap-2 rounded-full bg-cream px-5 py-2.5 text-sm font-medium text-ink transition-opacity hover:opacity-85"
+                  >
+                    See the work
+                    <span aria-hidden="true">&#8595;</span>
+                  </a>
+                </Magnetic>
                 <a
                   href={site.links.github}
                   target="_blank"

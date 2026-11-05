@@ -1,5 +1,6 @@
 import { projects, type Project } from "@/data/site";
 import { Reveal } from "@/components/ui/Reveal";
+import { Scramble } from "@/components/ui/Scramble";
 
 function Arrow() {
   return (
@@ -39,7 +40,7 @@ function WorkRow({ project, index }: { project: Project; index: number }) {
         <div className="min-w-0">
           <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
             <h3 className="text-[26px] font-normal tracking-[-0.03em] text-fg transition-transform duration-500 group-hover:translate-x-1 sm:text-[32px]">
-              {project.name}
+              <Scramble text={project.name} />
             </h3>
             {project.stars ? (
               <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-dim">

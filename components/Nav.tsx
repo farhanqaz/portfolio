@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { navLinks, site } from "@/data/site";
+import { Clock } from "@/components/ui/Clock";
 
 export function Nav() {
   const [open, setOpen] = useState(false);
@@ -47,6 +48,7 @@ export function Nav() {
         </nav>
 
         <div className="flex items-center gap-3">
+          <Clock className="mr-1 hidden font-mono text-[10px] uppercase tracking-[0.16em] text-dim lg:inline" />
           <a
             href={`mailto:${site.email}`}
             className="hidden items-center gap-2 rounded-full bg-cream px-4 py-2 text-[13px] font-medium text-ink transition-opacity hover:opacity-85 sm:inline-flex"

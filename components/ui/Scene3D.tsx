@@ -32,7 +32,7 @@ export function Scene3D({ className = "" }: { className?: string }) {
       const scene = new THREE.Scene();
       const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
 
-      camera.position.set(0, 0, 5.9);
+      camera.position.set(0, 0, 6.45);
 
       const renderer = new THREE.WebGLRenderer({
         alpha: true,
@@ -58,6 +58,7 @@ export function Scene3D({ className = "" }: { className?: string }) {
 
       const group = new THREE.Group();
       scene.add(group);
+      const scaleTarget = new THREE.Vector3(1, 1, 1);
 
       // Faceted core
       const geometry = new THREE.IcosahedronGeometry(1.18, 2);
@@ -82,7 +83,7 @@ export function Scene3D({ className = "" }: { className?: string }) {
       group.add(edges);
 
       // Thin orbital ring
-      const ringGeometry = new THREE.TorusGeometry(1.85, 0.0035, 3, 180);
+      const ringGeometry = new THREE.TorusGeometry(1.62, 0.0035, 3, 180);
       const ringMaterial = new THREE.MeshBasicMaterial({
         color: 0xd7cec2,
         transparent: true,
@@ -126,7 +127,7 @@ export function Scene3D({ className = "" }: { className?: string }) {
         camera.aspect = aspect;
         // Pull the camera back on tall/narrow viewports so the core keeps
         // clear of the arch curve instead of being clipped by it.
-        camera.position.z = aspect < 1 ? 6.9 : 5.9;
+        camera.position.z = aspect < 1 ? 7.4 : 6.45;
         camera.updateProjectionMatrix();
       };
       resize();
@@ -138,6 +139,7 @@ export function Scene3D({ className = "" }: { className?: string }) {
       const current = { x: 0, y: 0 }; // eased
       const spin = { x: 0, y: 0 }; // drag velocity
       let dragging = false;
+      let hovering = false;
       let last = { x: 0, y: 0 };
 
       const onPointerMove = (event: PointerEvent) => {
@@ -150,6 +152,9 @@ export function Scene3D({ className = "" }: { className?: string }) {
           spin.x += (event.clientY - last.y) * 0.006;
           last = { x: event.clientX, y: event.clientY };
         }
+      };
+      const onPointerEnter = () => {
+        hovering = true;
       };
       const onPointerDown = (event: PointerEvent) => {
         dragging = true;
@@ -164,11 +169,13 @@ export function Scene3D({ className = "" }: { className?: string }) {
         pointer.x = 0;
         pointer.y = 0;
         dragging = false;
+        hovering = false;
         host.style.cursor = "grab";
       };
 
       host.style.cursor = "grab";
       host.style.touchAction = "pan-y";
+      host.addEventListener("pointerenter", onPointerEnter);
       host.addEventListener("pointermove", onPointerMove);
       host.addEventListener("pointerdown", onPointerDown);
       window.addEventListener("pointerup", onPointerUp);
@@ -212,6 +219,10 @@ export function Scene3D({ className = "" }: { className?: string }) {
         }
         group.rotation.z = -current.x * 0.12;
 
+        const targetScale = hovering ? 1.045 : 1;
+        scaleTarget.setScalar(targetScale);
+        group.scale.lerp(scaleTarget, 0.06);
+
         renderer.render(scene, camera);
       };
 
@@ -237,6 +248,7 @@ export function Scene3D({ className = "" }: { className?: string }) {
         io.disconnect();
         ro.disconnect();
         document.removeEventListener("visibilitychange", onVisibility);
+        host.removeEventListener("pointerenter", onPointerEnter);
         host.removeEventListener("pointermove", onPointerMove);
         host.removeEventListener("pointerdown", onPointerDown);
         host.removeEventListener("pointerleave", onPointerLeave);
