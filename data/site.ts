@@ -162,9 +162,13 @@ export const projects: Project[] = [
   {
     slug: "nirvana-infinity",
     name: "Nirvana Infinity",
-    tagline: "Experimental TypeScript front-end, live on Vercel",
-    tags: ["TypeScript", "Vercel"],
-    highlights: ["TypeScript front-end deployed live on Vercel."],
+    tagline: "Equity-Streaming on Solana: linear token unlocks synced to performance milestones",
+    tags: ["Solana", "Rust", "TypeScript"],
+    highlights: [
+      "A specialized Solana program for Equity-Streaming, a hybrid distribution model that synchronizes continuous linear token unlocks with event-driven performance milestones.",
+      "Base Layer guarantees liquidity for contributors; Milestone Layer pays out only when agreed performance targets land.",
+      "Solves the gamble versus cashflow dilemma in Web3 contributor deals: no all-or-nothing cliff, no unearned vesting.",
+    ],
     live: "https://nirvana-infinity.vercel.app",
     repo: "https://github.com/farhanqaz/nirvana-infinity",
   },
