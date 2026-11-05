@@ -66,7 +66,7 @@ export function Background() {
                       {item.program} ({item.programEn})
                     </p>
                     <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.14em] text-dim">
-                      {[item.degree, item.period, item.status, item.nim ? `NIM ${item.nim}` : null]
+                      {[item.degree, item.period, item.status]
                         .filter(Boolean)
                         .join(" · ")}
                     </p>

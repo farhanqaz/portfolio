@@ -31,7 +31,6 @@ export type EducationEntry = {
   degree: string;
   period: string;
   status?: string;
-  nim?: string;
   coursework?: string[];
   current?: boolean;
 };
@@ -221,7 +220,6 @@ export const education: EducationEntry[] = [
     degree: "S1 Terapan",
     period: "Sep 2026 to Sep 2030",
     status: "Semester 1",
-    nim: "2626214026",
     current: true,
     coursework: [
       "Pengantar Keamanan Siber",
