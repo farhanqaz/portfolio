@@ -84,19 +84,19 @@ export const stats = [
 ];
 
 export const aboutStatement = {
-  lead: "I turn complex on-chain ideas into shipped products.",
-  tail: "Rules sit in public, keys never leave your wallet, and every fee or risk shows up before you sign.",
+  lead: "I build on Stellar and Solana.",
+  tail: "Contracts hold the rules, keys stay in your wallet, and fees show before you sign.",
 };
 
 export const aboutParagraphs: string[] = [
-  "Self-taught developer, formally trained in cybersecurity. I fast-track my growth through hands-on bootcamps and community projects rather than waiting for a syllabus.",
+  "Self-taught developer, studying cybersecurity formally. I learn by shipping: bootcamps, hackathons, and tools people actually use.",
   "I study Cybersecurity Engineering (Bachelor of Applied Science) at Politeknik Artificial Intelligence Budi Mulia Dua, after a Software Engineering diploma at SMK Muhammadiyah 1 Muntilan.",
 ];
 
 export const focusPoints = [
-  "Verifiable trust: rules enforced in public on-chain",
-  "Self-custody: keys stay with the user",
-  "Security-first by study and by practice",
+  "Rules enforced on-chain, not by a middleman",
+  "Keys never leave the user wallet",
+  "Security studied and practiced",
 ];
 
 export const heroTags = ["Soroban", "Solana", "Security"];
@@ -205,7 +205,7 @@ export const experience: ExperienceEntry[] = [
     company: "Universitas Teknologi Digital Indonesia",
     kind: "Magang · Internship",
     summary:
-      "Internship programme at UTDI, a separate track from the Build on Stellar bootcamp.",
+      "Internship at Universitas Teknologi Digital Indonesia.",
   },
 ];
 

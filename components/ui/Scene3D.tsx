@@ -40,7 +40,7 @@ export function Scene3D({ className = "" }: { className?: string }) {
         powerPreference: "high-performance",
       });
       renderer.setClearAlpha(0);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setPixelRatio(Math.max(Math.min(window.devicePixelRatio || 1, 2), 2));
       renderer.domElement.style.width = "100%";
       renderer.domElement.style.height = "100%";
       renderer.domElement.style.display = "block";

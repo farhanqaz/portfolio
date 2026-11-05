@@ -17,9 +17,9 @@ export function Hero() {
 
             <Reveal delay={80}>
               <p className="mt-8 max-w-sm text-[15px] leading-relaxed text-muted">
-                This is Farhan, {" "}
-                <span className="text-fg">{site.role}</span>. I turn blockchain
-                ideas into products people can actually sign.
+                I build savings and wallet tools on Stellar and Solana, where{" "}
+                <span className="text-fg">the rules sit on-chain</span> and keys stay
+                with you.
               </p>
             </Reveal>
 
@@ -71,7 +71,7 @@ export function Hero() {
           {/* Right: arched panel with monogram + floating discipline pills */}
           <Reveal delay={120} className="relative mx-auto w-full max-w-[400px]">
             <div className="relative">
-              <div className="grain relative aspect-[3/4] overflow-hidden rounded-t-[999px] rounded-b-[28px] border border-line/80 bg-[radial-gradient(120%_85%_at_50%_0%,#1c1712_0%,#0d0b09_55%,#070606_100%)]">
+              <div className="relative aspect-[3/4] overflow-hidden rounded-t-[999px] rounded-b-[28px] border border-line/80 bg-[radial-gradient(120%_85%_at_50%_0%,#1c1712_0%,#0d0b09_55%,#070606_100%)]">
                 {/* Interactive 3D core */}
                 <Scene3D className="absolute inset-x-3 bottom-14 top-12 z-10" />
                 <div className="absolute inset-x-0 bottom-0 flex items-center justify-between px-6 pb-5">

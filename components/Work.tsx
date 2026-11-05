@@ -58,7 +58,7 @@ function WorkRow({ project, index }: { project: Project; index: number }) {
                 key={line}
                 className="flex gap-3 text-[13px] leading-relaxed text-muted/80"
               >
-                <span aria-hidden="true" className="mt-2 h-px w-3 shrink-0 bg-dim" />
+                <span aria-hidden="true" className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-dim" />
                 {line}
               </li>
             ))}
