@@ -33,7 +33,7 @@ export function Scene3D({ className = "" }: { className?: string }) {
       const scene = new THREE.Scene();
       const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
 
-      camera.position.set(0, 0, 6.05);
+      camera.position.set(0, 0, 6.2);
 
       const renderer = new THREE.WebGLRenderer({
         alpha: true,
@@ -58,11 +58,13 @@ export function Scene3D({ className = "" }: { className?: string }) {
       scene.environmentIntensity = 0.5;
 
       const group = new THREE.Group();
+      // View the ring cluster along a body diagonal so no ring sits face-on
+      group.rotation.set(0.62, 0.8, 0.18);
       scene.add(group);
       const scaleTarget = new THREE.Vector3(1, 1, 1);
 
-      // Three interlocking chain links, the object is a link in a chain
-      const linkGeometry = new THREE.TorusGeometry(0.66, 0.105, 26, 120);
+      // Three nested rings (gyroscope), each precessing on its own axis
+      const linkGeometry = new THREE.TorusGeometry(0.92, 0.088, 28, 120);
       const linkMaterial = new THREE.MeshStandardMaterial({
         color: 0xb9c8da,
         roughness: 0.15,
@@ -74,13 +76,13 @@ export function Scene3D({ className = "" }: { className?: string }) {
 
       const links: Mesh[] = [];
       const linkSetup = [
-        { x: -0.66, rot: [0, 0.45, 0.52] as [number, number, number] },
-        { x: 0, rot: [0, 0.45, -0.52] as [number, number, number] },
-        { x: 0.66, rot: [0, 0.45, 0.52] as [number, number, number] },
+        { scale: 1.0, rot: [0.34, 0, 0.22] as [number, number, number] },
+        { scale: 0.86, rot: [Math.PI / 2 + 0.22, 0.3, 0] as [number, number, number] },
+        { scale: 0.72, rot: [0.18, Math.PI / 2, Math.PI / 3] as [number, number, number] },
       ];
       for (const setup of linkSetup) {
         const link = new THREE.Mesh(linkGeometry, linkMaterial);
-        link.position.x = setup.x;
+        link.scale.setScalar(setup.scale);
         link.rotation.set(...setup.rot);
         group.add(link);
         links.push(link);
@@ -114,7 +116,7 @@ export function Scene3D({ className = "" }: { className?: string }) {
         camera.aspect = aspect;
         // Pull the camera back on tall/narrow viewports so the core keeps
         // clear of the arch curve instead of being clipped by it.
-        camera.position.z = aspect < 1 ? 7.0 : 6.05;
+        camera.position.z = aspect < 1 ? 7.1 : 6.2;
         camera.updateProjectionMatrix();
       };
       resize();
@@ -198,18 +200,18 @@ export function Scene3D({ className = "" }: { className?: string }) {
         current.y += (pointer.y - current.y) * 0.045;
 
         if (!reduceMotion) {
-          group.rotation.y += 0.0016 + spin.y;
-          group.rotation.x = current.y * 0.28 + spin.x;
+          group.rotation.y += 0.0022 + spin.y;
+          group.rotation.x = 0.62 + current.y * 0.2 + spin.x;
           group.position.y = Math.sin(t) * 0.05;
 
           // Precession: tilt each ring on an axis that is actually visible,
           // spinning a torus about its own axis would look static.
-          links[0].rotation.z = Math.sin(t * 0.7) * 0.22;
-          links[1].rotation.z = Math.sin(t * 0.62 + 1.1) * 0.22;
-          links[2].rotation.z = Math.sin(t * 0.8 + 2.2) * 0.22;
+          links[0].rotation.y = Math.sin(t * 0.8) * 0.7;
+          links[1].rotation.z = Math.sin(t * 0.62 + 1.1) * 0.7;
+          links[2].rotation.x = Math.sin(t * 0.74 + 2.2) * 0.7;
 
         }
-        group.rotation.z = -0.16 - current.x * 0.12;
+        group.rotation.z = 0.18 - current.x * 0.1;
 
         const targetScale = hovering ? 1.045 : 1;
         scaleTarget.setScalar(targetScale);
