@@ -74,9 +74,9 @@ export function Scene3D({ className = "" }: { className?: string }) {
 
       const links: Mesh[] = [];
       const linkSetup = [
-        { x: -0.72, rot: [0, 0.5, 0] as [number, number, number] },
-        { x: 0, rot: [Math.PI / 2, 0.5, 0] as [number, number, number] },
-        { x: 0.72, rot: [0, 0.5, 0] as [number, number, number] },
+        { x: -0.66, rot: [0, 0.45, 0.52] as [number, number, number] },
+        { x: 0, rot: [0, 0.45, -0.52] as [number, number, number] },
+        { x: 0.66, rot: [0, 0.45, 0.52] as [number, number, number] },
       ];
       for (const setup of linkSetup) {
         const link = new THREE.Mesh(linkGeometry, linkMaterial);
@@ -85,27 +85,6 @@ export function Scene3D({ className = "" }: { className?: string }) {
         group.add(link);
         links.push(link);
       }
-
-      // Thin orbital ring
-      const ringGeometry = new THREE.TorusGeometry(1.62, 0.0035, 3, 180);
-      const ringMaterial = new THREE.MeshBasicMaterial({
-        color: 0x4d9dff,
-        transparent: true,
-        opacity: 0.5,
-      });
-      const ring = new THREE.Mesh(ringGeometry, ringMaterial);
-      ring.rotation.set(Math.PI / 2.6, 0.35, 0);
-      scene.add(ring);
-
-      const ringMaterial2 = new THREE.MeshBasicMaterial({
-        color: 0x4d9dff,
-        transparent: true,
-        opacity: 0.2,
-      });
-      const ring2 = new THREE.Mesh(ringGeometry, ringMaterial2);
-      ring2.scale.setScalar(1.16);
-      ring2.rotation.set(Math.PI / 1.9, -0.6, 0.4);
-      scene.add(ring2);
 
       // Lighting: cool key, blue bounce, pale rim
       scene.add(new THREE.AmbientLight(0x30393d, 0.9));
@@ -229,8 +208,6 @@ export function Scene3D({ className = "" }: { className?: string }) {
           links[1].rotation.z = Math.sin(t * 0.62 + 1.1) * 0.22;
           links[2].rotation.z = Math.sin(t * 0.8 + 2.2) * 0.22;
 
-          ring.rotation.z += 0.0009;
-          ring2.rotation.z -= 0.0006;
         }
         group.rotation.z = -0.16 - current.x * 0.12;
 
@@ -271,9 +248,6 @@ export function Scene3D({ className = "" }: { className?: string }) {
 
         linkGeometry.dispose();
         linkMaterial.dispose();
-        ringGeometry.dispose();
-        ringMaterial.dispose();
-        ringMaterial2.dispose();
         envTexture.dispose();
         pmrem.dispose();
         renderer.dispose();

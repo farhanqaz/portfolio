@@ -10,10 +10,6 @@ export function Hero() {
       aria-label="Introduction"
       className="relative overflow-hidden pt-28 sm:pt-36"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_right,rgba(77,157,255,0.06)_1px,transparent_1px),linear-gradient(to_bottom,rgba(77,157,255,0.06)_1px,transparent_1px)] bg-[size:72px_72px] [mask-image:radial-gradient(ellipse_75%_55%_at_50%_0%,black,transparent_78%)]"
-      />
       <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
         <div className="grid items-start gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
           {/* Left: oversized greeting, pitch, meta */}
