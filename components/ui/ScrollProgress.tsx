@@ -36,7 +36,7 @@ export function ScrollProgress() {
     <div aria-hidden="true" className="fixed inset-x-0 top-0 z-[60] h-px bg-transparent">
       <div
         ref={ref}
-        className="h-px origin-left bg-cream/70"
+        className="h-px origin-left bg-accent/70"
         style={{ transform: "scaleX(0)" }}
       />
     </div>

@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 
 /**
- * Interactive 3D core: a faceted cream icosahedron with an edge overlay and a
+ * Interactive 3D core: a faceted steel icosahedron with an edge overlay and a
  * thin orbital ring. Plain three.js (no react-three-fiber), loaded lazily on
  * the client so the server bundle stays clean.
  *
@@ -54,7 +54,7 @@ export function Scene3D({ className = "" }: { className?: string }) {
       const pmrem = new THREE.PMREMGenerator(renderer);
       const envTexture = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
       scene.environment = envTexture;
-      scene.environmentIntensity = 0.42;
+      scene.environmentIntensity = 0.5;
 
       const group = new THREE.Group();
       scene.add(group);
@@ -63,11 +63,13 @@ export function Scene3D({ className = "" }: { className?: string }) {
       // Faceted core
       const geometry = new THREE.IcosahedronGeometry(1.18, 2);
       const material = new THREE.MeshStandardMaterial({
-        color: 0xc9bcab,
-        roughness: 0.46,
-        metalness: 0.34,
+        color: 0x39464a,
+        roughness: 0.18,
+        metalness: 0.95,
         flatShading: true,
-        envMapIntensity: 0.7,
+        envMapIntensity: 0.9,
+        emissive: 0x0d3a30,
+        emissiveIntensity: 0.55,
       });
       const core = new THREE.Mesh(geometry, material);
       group.add(core);
@@ -85,38 +87,42 @@ export function Scene3D({ className = "" }: { className?: string }) {
       // Thin orbital ring
       const ringGeometry = new THREE.TorusGeometry(1.62, 0.0035, 3, 180);
       const ringMaterial = new THREE.MeshBasicMaterial({
-        color: 0xd7cec2,
+        color: 0x63f0c0,
         transparent: true,
-        opacity: 0.35,
+        opacity: 0.5,
       });
       const ring = new THREE.Mesh(ringGeometry, ringMaterial);
       ring.rotation.set(Math.PI / 2.6, 0.35, 0);
       scene.add(ring);
 
       const ringMaterial2 = new THREE.MeshBasicMaterial({
-        color: 0xd7cec2,
+        color: 0x63f0c0,
         transparent: true,
-        opacity: 0.14,
+        opacity: 0.2,
       });
       const ring2 = new THREE.Mesh(ringGeometry, ringMaterial2);
       ring2.scale.setScalar(1.16);
       ring2.rotation.set(Math.PI / 1.9, -0.6, 0.4);
       scene.add(ring2);
 
-      // Lighting: warm key, clay bounce, cool rim
-      scene.add(new THREE.AmbientLight(0x4a4139, 0.9));
+      // Lighting: cool key, mint bounce, blue rim
+      scene.add(new THREE.AmbientLight(0x30393d, 0.9));
 
-      const key = new THREE.DirectionalLight(0xffe8cd, 0.75);
+      const key = new THREE.DirectionalLight(0xd6ecff, 0.8);
       key.position.set(2.4, 2.6, 3);
       scene.add(key);
 
-      const bounce = new THREE.PointLight(0x8f4e35, 5, 12, 2);
+      const bounce = new THREE.PointLight(0x2ad9a5, 4.5, 12, 2);
       bounce.position.set(-2.2, -1.6, 1.6);
       scene.add(bounce);
 
-      const rim = new THREE.DirectionalLight(0xb9c9d6, 1.5);
+      const rim = new THREE.DirectionalLight(0x7fb6ff, 1.3);
       rim.position.set(-2.5, 1.2, -3);
       scene.add(rim);
+
+      const backGlow = new THREE.PointLight(0x63f0c0, 9, 9, 2);
+      backGlow.position.set(0.6, -0.4, -2.4);
+      scene.add(backGlow);
 
       // ---- Sizing -----------------------------------------------------
       const resize = () => {

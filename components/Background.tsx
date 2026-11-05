@@ -27,7 +27,7 @@ export function Background() {
                 {experience.map((item) => (
                   <li key={`${item.company}-${item.role}`}>
                     <p className="text-[19px] tracking-[-0.01em] text-fg">
-                      {item.role} · <span className="text-cream">{item.company}</span>
+                      {item.role} · <span className="text-accent">{item.company}</span>
                     </p>
                     <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-dim">
                       {[item.kind, item.period, item.location]
@@ -57,7 +57,7 @@ export function Background() {
                         {item.institution}
                       </p>
                       {item.current ? (
-                        <span className="rounded-full border border-line px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.14em] text-cream">
+                        <span className="rounded-full border border-line px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.14em] text-accent">
                           Current
                         </span>
                       ) : null}

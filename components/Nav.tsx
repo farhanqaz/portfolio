@@ -51,12 +51,12 @@ export function Nav() {
           <Clock className="mr-1 hidden font-mono text-[10px] uppercase tracking-[0.16em] text-dim lg:inline" />
           <a
             href={`mailto:${site.email}`}
-            className="hidden items-center gap-2 rounded-full bg-cream px-4 py-2 text-[13px] font-medium text-ink transition-opacity hover:opacity-85 sm:inline-flex"
+            className="hidden items-center gap-2 rounded-full bg-accent px-4 py-2 text-[13px] font-medium text-ink transition-opacity hover:opacity-85 sm:inline-flex"
           >
             Contact
             <span
               aria-hidden="true"
-              className="h-1.5 w-1.5 rounded-full bg-clay"
+              className="h-1.5 w-1.5 rounded-full bg-signal"
             />
           </a>
 
@@ -104,7 +104,7 @@ export function Nav() {
         </ul>
         <a
           href={`mailto:${site.email}`}
-          className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-cream px-4 py-2.5 text-sm font-medium text-ink"
+          className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-accent px-4 py-2.5 text-sm font-medium text-ink"
         >
           {site.email}
         </a>

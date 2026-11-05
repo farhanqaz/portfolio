@@ -28,7 +28,7 @@ export function CopyEmail({ email }: { email: string }) {
       <span className="link-line text-[18px] tracking-[-0.01em] text-fg sm:text-[22px]">
         {email}
       </span>
-      <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-dim transition-colors group-hover:text-cream">
+      <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-dim transition-colors group-hover:text-accent">
         {copied ? "Copied" : "Copy"}
       </span>
       <span className="sr-only" role="status" aria-live="polite">

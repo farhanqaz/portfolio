@@ -33,7 +33,7 @@ function WorkRow({ project, index }: { project: Project; index: number }) {
         } in a new tab`}
         className="group grid gap-4 py-8 transition-colors sm:grid-cols-[auto_1fr_auto] sm:items-start sm:gap-8 sm:py-10"
       >
-        <span className="font-mono text-[11px] tracking-[0.14em] text-dim sm:pt-2">
+        <span className="font-mono text-[11px] tracking-[0.14em] text-dim transition-colors group-hover:text-accent sm:pt-2">
           {String(index + 1).padStart(2, "0")}
         </span>
 
@@ -43,7 +43,7 @@ function WorkRow({ project, index }: { project: Project; index: number }) {
               <Scramble text={project.name} />
             </h3>
             {project.stars ? (
-              <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-dim">
+              <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-accent/70">
                 ★ {project.stars}
               </span>
             ) : null}
@@ -83,7 +83,7 @@ function WorkRow({ project, index }: { project: Project; index: number }) {
               </li>
             ))}
           </ul>
-          <span className="ml-auto flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.14em] text-muted transition-colors group-hover:text-cream sm:ml-0">
+          <span className="ml-auto flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.14em] text-muted transition-colors group-hover:text-accent sm:ml-0">
             {project.live ? "Live" : "Repo"}
             <Arrow />
           </span>

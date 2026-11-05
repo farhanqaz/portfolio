@@ -56,7 +56,7 @@ export function SectionRail() {
                 <span
                   className={`block h-px transition-all duration-500 ${
                     isActive
-                      ? "w-6 bg-cream"
+                      ? "w-6 bg-accent"
                       : "w-3 bg-line group-hover:w-5 group-hover:bg-muted"
                   }`}
                 />

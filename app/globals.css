@@ -1,17 +1,17 @@
 @import "tailwindcss";
 
 /* ------------------------------------------------------------------ */
-/* Design tokens: warm editorial dark (reference: Derek portfolio)     */
+/* Design tokens: cold terminal palette (cyber + web3)                 */
 /* ------------------------------------------------------------------ */
 @theme inline {
-  --color-ink: #060606;
-  --color-surface: #0b0a09;
-  --color-line: #1c1a18;
-  --color-fg: #ede9e3;
-  --color-muted: #9c968e;
-  --color-dim: #7a736b;
-  --color-cream: #d7cec2;
-  --color-clay: #8f4e35;
+  --color-ink: #04070a;
+  --color-surface: #080e11;
+  --color-line: #17272d;
+  --color-fg: #e3edf0;
+  --color-muted: #93a5ac;
+  --color-dim: #6f838a;
+  --color-accent: #63f0c0;
+  --color-signal: #ff6a5a;
 
   --font-sans: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
@@ -38,16 +38,16 @@ body {
 }
 
 ::selection {
-  background-color: var(--color-cream);
+  background-color: var(--color-accent);
   color: var(--color-ink);
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-cream);
+  outline: 2px solid var(--color-accent);
   outline-offset: 3px;
 }
 
-/* Thin warm scrollbar */
+/* Thin cool scrollbar */
 ::-webkit-scrollbar {
   width: 9px;
 }
@@ -55,11 +55,11 @@ body {
   background: var(--color-ink);
 }
 ::-webkit-scrollbar-thumb {
-  background: #2a2622;
+  background: #1b2c33;
   border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #3a352f;
+  background: #294049;
 }
 
 /* ------------------------------------------------------------------ */
