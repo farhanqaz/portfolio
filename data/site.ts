@@ -77,8 +77,8 @@ export const tools = [
 ];
 
 export const stats = [
-  { value: "10", label: "Public repos" },
-  { value: "4", label: "Live apps" },
+  { value: "11", label: "Public repos" },
+  { value: "5", label: "Live apps" },
   { value: "5", label: "Languages" },
 ];
 
@@ -101,6 +101,22 @@ export const focusPoints = [
 export const heroTags = ["Soroban", "Solana", "Security"];
 
 export const projects: Project[] = [
+  {
+    slug: "grip-memecoin",
+    name: "GRIP",
+    tagline: "Memecoin on NEAR whose supply follows how much of its float the community keeps locked",
+    tags: ["NEAR", "Rust", "NEP-141", "Python"],
+    highlights: [
+      "Supply is a rule, not a developer decision: lock 60% or more of live float and the token mints 1% pro-rata to lockers; drop to 35% or less and 2% burns out of the reserve.",
+      "Grip is measured against live float (supply minus reserve), so the community controls the metric instead of being capped by unownable supply.",
+      "Locks expire at their own deadline and rewards pay out unlocked, so grip has to be renewed and a reward never inflates the principal that earned it.",
+      "No owner mint, no pause, no setters, no upgrade path; tick() is permissionless so an epoch can be evaluated by anyone.",
+    ],
+    live: "https://farhanqaz.github.io/grip-memecoin/",
+    repo: "https://github.com/farhanqaz/grip-memecoin",
+    context:
+      "NEAR Hackathon, memecoins track · testnet contract grip599cb0.grip-21a10e2e.testnet",
+  },
   {
     slug: "roundchain",
     name: "RoundChain",
@@ -187,6 +203,7 @@ export const skillGroups: SkillGroup[] = [
     skills: [
       "Stellar Soroban contracts",
       "Solana web3.js",
+      "NEAR NEP-141 / near-sdk",
       "SPL Token / Token-2022",
       "Phantom & Solflare",
     ],
