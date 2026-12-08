@@ -20,7 +20,7 @@ export function Background() {
         <Reveal delay={60}>
           <div className="mt-12">
             <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-dim">
-              04.1 — Experience
+              04.1 / Experience
             </p>
             <ul className="mt-5 border-t border-line">
               {experience.map((item) => (
@@ -53,7 +53,7 @@ export function Background() {
         <Reveal delay={80}>
           <div className="mt-14">
             <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-dim">
-              05 — Education
+              05 / Education
             </p>
             <ul className="mt-5 border-t border-line">
               {education.map((item) => (
@@ -96,7 +96,7 @@ export function Background() {
         <Reveal delay={100}>
           <div className="mt-14">
             <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-dim">
-              06 — Certifications
+              06 / Certifications
             </p>
             <ul className="mt-5 grid border-l border-t border-line sm:grid-cols-2">
               {certifications.map((cert) => (
