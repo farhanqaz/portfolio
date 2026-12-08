@@ -1,39 +1,79 @@
-import { site, tools, heroTags, stats } from "@/data/site";
+import { heroMeta, site, stats } from "@/data/site";
 import { Reveal } from "@/components/ui/Reveal";
 import { Scene3D } from "@/components/ui/Scene3D";
 import { Magnetic } from "@/components/ui/Magnetic";
 
+function CornerTicks() {
+  return (
+    <>
+      <span
+        aria-hidden="true"
+        className="absolute -left-px -top-px h-3 w-3 border-l border-t border-fg/60"
+      />
+      <span
+        aria-hidden="true"
+        className="absolute -right-px -top-px h-3 w-3 border-r border-t border-fg/60"
+      />
+      <span
+        aria-hidden="true"
+        className="absolute -bottom-px -left-px h-3 w-3 border-b border-l border-fg/60"
+      />
+      <span
+        aria-hidden="true"
+        className="absolute -bottom-px -right-px h-3 w-3 border-b border-r border-fg/60"
+      />
+    </>
+  );
+}
+
 export function Hero() {
   return (
-    <section
-      id="top"
-      aria-label="Introduction"
-      className="relative overflow-hidden pt-28 sm:pt-36"
-    >
+    <section id="top" aria-label="Introduction" className="pt-28 md:pt-[132px]">
       <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
-        <div className="grid items-start gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
-          {/* Left: oversized greeting, pitch, meta */}
-          <div className="lg:pt-6">
+        <div className="grid gap-14 pb-16 pt-10 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16 lg:pb-14">
+          {/* Left */}
+          <div className="flex flex-col">
             <Reveal>
-              <h1 className="display text-[19vw] leading-[0.82] sm:text-[13vw] lg:text-[10.5rem]">
-                {site.greeting}
-              </h1>
-            </Reveal>
-
-            <Reveal delay={80}>
-              <p className="mt-8 max-w-sm text-[15px] leading-relaxed text-muted">
-                I build savings and wallet tools on Stellar and Solana, where{" "}
-                <span className="text-fg">the rules sit on-chain</span> and keys stay
-                with you.
+              <p className="flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.2em] text-muted">
+                <span className="h-1 w-1 rounded-full bg-signal" />
+                {heroMeta.kicker}
               </p>
             </Reveal>
 
+            <Reveal delay={60}>
+              <p className="mt-10 text-[15px] text-muted">{heroMeta.intro}</p>
+            </Reveal>
+
+            <Reveal delay={100}>
+              <h1 className="display mt-2 text-[10.2vw] tracking-[-0.05em] sm:text-[8vw] lg:text-[4.3rem]">
+                <span className="block leading-[0.88]">{heroMeta.firstName}</span>
+                <span className="outline-fg block pb-2 leading-[1.02]">{heroMeta.lastName}.</span>
+              </h1>
+            </Reveal>
+
             <Reveal delay={140}>
-              <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">
-                <Magnetic strength={7}>
+              <ul className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2">
+                {heroMeta.roles.map((role) => (
+                  <li
+                    key={role}
+                    className="flex items-center gap-2 text-[13px] text-fg/85"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="h-1 w-1 rounded-full bg-dim"
+                    />
+                    {role}
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+
+            <Reveal delay={180}>
+              <div className="mt-10 flex flex-wrap items-center gap-3">
+                <Magnetic strength={6}>
                   <a
                     href="#work"
-                    className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-ink transition-opacity hover:opacity-85"
+                    className="inline-flex items-center gap-2 border border-fg/25 px-5 py-2.5 text-[12px] font-medium text-fg transition-colors hover:bg-fg hover:text-ink"
                   >
                     See the work
                     <span aria-hidden="true">&#8595;</span>
@@ -43,45 +83,34 @@ export function Hero() {
                   href={site.links.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-sm text-muted underline-offset-4 hover:text-fg hover:underline"
+                  className="inline-flex items-center gap-1.5 border border-line px-5 py-2.5 text-[12px] text-muted transition-colors hover:border-fg/40 hover:text-fg"
                 >
                   GitHub
+                  <span aria-hidden="true">&#8599;</span>
                 </a>
                 <a
                   href={site.links.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-sm text-muted underline-offset-4 hover:text-fg hover:underline"
+                  className="inline-flex items-center gap-1.5 border border-line px-5 py-2.5 text-[12px] text-muted transition-colors hover:border-fg/40 hover:text-fg"
                 >
                   LinkedIn
+                  <span aria-hidden="true">&#8599;</span>
                 </a>
               </div>
             </Reveal>
 
-            <Reveal delay={200}>
-              <div className="mt-12 sm:mt-20">
-                <p className="eyebrow">Tools I build with</p>
-                <ul className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
-                  {tools.map((tool) => (
-                    <li
-                      key={tool}
-                      className="font-mono text-[11px] uppercase tracking-[0.14em] text-dim"
-                    >
-                      {tool}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </Reveal>
-
-            <Reveal delay={260}>
-              <dl className="mt-10 grid max-w-md grid-cols-3 gap-6 border-t border-line pt-5">
-                {stats.map((stat) => (
-                  <div key={stat.label}>
-                    <dd className="text-[24px] leading-none tracking-[-0.02em] text-accent">
+            <Reveal delay={220} className="mt-12 lg:mt-auto">
+              <dl className="grid grid-cols-3 border-t border-line">
+                {stats.map((stat, i) => (
+                  <div
+                    key={stat.label}
+                    className={`py-4 ${i > 0 ? "border-l border-line pl-5" : ""}`}
+                  >
+                    <dd className="text-[22px] leading-none tracking-[-0.03em] text-fg">
                       {stat.value}
                     </dd>
-                    <dt className="mt-2 font-mono text-[9px] uppercase leading-tight tracking-[0.14em] text-dim">
+                    <dt className="mt-2 font-mono text-[9px] uppercase tracking-[0.16em] text-dim">
                       {stat.label}
                     </dt>
                   </div>
@@ -90,45 +119,46 @@ export function Hero() {
             </Reveal>
           </div>
 
-          {/* Right: arched panel with monogram + floating discipline pills */}
-          <Reveal delay={120} className="relative mx-auto w-full max-w-[400px]">
+          {/* Right: framed 3D card */}
+          <Reveal delay={120} className="w-full">
             <div className="relative">
-              <div className="relative aspect-[3/4] overflow-hidden rounded-t-[999px] rounded-b-[28px] border border-accent/15 bg-[radial-gradient(120%_85%_at_50%_0%,#0b1a2b_0%,#070f18_55%,#04070a_100%)]">
-                {/* Interactive 3D core */}
-                <Scene3D className="absolute inset-x-3 bottom-14 top-12 z-10" />
-                <div className="absolute inset-x-0 bottom-0 flex items-center justify-between px-6 pb-5">
-                  <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-dim">
-                    {site.handle}
+              <span className="absolute -top-3 left-6 z-20 bg-ink px-2 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-fg">
+                Persona / 01
+              </span>
+
+              <div className="relative border border-line bg-surface">
+                <CornerTicks />
+                <div className="relative aspect-[1/1.02] w-full overflow-hidden">
+                  <Scene3D className="absolute inset-0" />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-ink/90 to-transparent"
+                  />
+                  <div className="absolute inset-x-4 bottom-3 flex items-end justify-between font-mono text-[9px] uppercase tracking-[0.16em] text-dim">
+                    <span>{site.handle}</span>
+                    <span>{site.location}</span>
+                  </div>
+                </div>
+
+                <div className="flex items-center justify-between border-t border-line px-4 py-3">
+                  <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-dim">
+                    drag to rotate
                   </span>
-                  <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-dim">
-                    {site.location}
+                  <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-dim">
+                    2026
                   </span>
                 </div>
               </div>
 
-              {/* Floating pills, mirroring the reference composition */}
-              <span className="absolute z-20 -left-2 top-[18%] rounded-full border border-line bg-ink/90 px-3.5 py-1.5 text-[11px] tracking-tight text-accent backdrop-blur-sm sm:-left-6">
-                {heroTags[0]}
-              </span>
-              <span className="absolute z-20 -right-1 top-[45%] rounded-full border border-line bg-ink/90 px-3.5 py-1.5 text-[11px] tracking-tight text-accent backdrop-blur-sm sm:-right-5">
-                {heroTags[1]}
-              </span>
-              <span className="absolute z-20 -left-1 bottom-[22%] rounded-full border border-line bg-ink/90 px-3.5 py-1.5 text-[11px] tracking-tight text-accent backdrop-blur-sm sm:-left-4">
-                {heroTags[2]}
-              </span>
-            </div>
-
-            <div className="mt-5 flex items-center justify-between rounded-full border border-line px-4 py-2.5">
-              <span className="flex items-center gap-2 text-[12px] text-muted">
-                <span
-                  aria-hidden="true"
-                  className="h-1.5 w-1.5 rounded-full bg-accent"
-                />
-                {site.availability}
-              </span>
-              <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-dim">
-                drag to rotate
-              </span>
+              <div className="mt-3 flex items-center justify-between border border-line px-4 py-2.5">
+                <span className="flex items-center gap-2 text-[11px] text-muted">
+                  <span className="h-1.5 w-1.5 rounded-full bg-signal" />
+                  {heroMeta.target}
+                </span>
+                <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-dim">
+                  gmt+7
+                </span>
+              </div>
             </div>
           </Reveal>
         </div>

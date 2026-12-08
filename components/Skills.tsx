@@ -1,44 +1,57 @@
 import { skillGroups } from "@/data/site";
 import { Reveal } from "@/components/ui/Reveal";
+import { SectionHead } from "@/components/ui/SectionHead";
 
 export function Skills() {
   return (
-    <section id="skills" aria-labelledby="skills-title" className="scroll-mt-24">
-      <div className="mx-auto max-w-[1240px] px-5 py-24 sm:px-8 sm:py-32">
-        <div className="grid gap-12 lg:grid-cols-[0.55fr_1.45fr] lg:gap-16">
-          <Reveal>
-            <div className="border-t border-line pt-6">
-              <h2 id="skills-title" className="eyebrow text-fg">
-                Skills
-              </h2>
-              <p className="mt-6 max-w-xs text-[22px] font-normal leading-[1.3] tracking-[-0.02em] text-fg sm:text-[26px]">
-                Languages, frameworks, and tools I use.
-              </p>
-            </div>
-          </Reveal>
+    <section id="skills" aria-labelledby="skills-title" className="scroll-mt-28">
+      <div className="mx-auto max-w-[1240px] px-5 py-16 sm:px-8 sm:py-24">
+        <Reveal>
+          <SectionHead
+            index="03"
+            label="Capabilities"
+            note="configure / operate / ship"
+            title="From contract logic to the interface someone actually signs."
+            id="skills-title"
+          />
+        </Reveal>
 
-          <Reveal delay={100}>
-            <dl className="grid gap-x-10 gap-y-10 sm:grid-cols-2">
-              {skillGroups.map((group) => (
-                <div key={group.label} className="border-t border-line pt-5">
-                  <dt className="eyebrow">{group.label}</dt>
-                  <dd className="mt-4">
-                    <ul className="space-y-2">
-                      {group.skills.map((skill) => (
-                        <li
-                          key={skill}
-                          className="text-[15px] leading-relaxed text-fg/90"
-                        >
-                          {skill}
-                        </li>
-                      ))}
-                    </ul>
-                  </dd>
+        <Reveal delay={60}>
+          <div className="mt-10 grid border-l border-t border-line sm:grid-cols-2">
+            {skillGroups.map((group, i) => (
+              <div
+                key={group.label}
+                className={`border-b border-r border-line p-6 sm:p-8 ${
+                  i === skillGroups.length - 1 ? "sm:col-span-2" : ""
+                }`}
+              >
+                <div className="flex items-baseline justify-between gap-4">
+                  <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-dim">
+                    {String(i + 1).padStart(2, "0")} / {group.label}
+                  </p>
+                  <span className="font-mono text-[9px] text-dim">
+                    {String(group.skills.length).padStart(2, "0")}
+                  </span>
                 </div>
-              ))}
-            </dl>
-          </Reveal>
-        </div>
+
+                <h3 className="mt-5 text-[22px] font-semibold tracking-[-0.025em] text-fg sm:text-[26px]">
+                  {group.blurb}
+                </h3>
+
+                <ul className="mt-6 flex flex-wrap gap-2">
+                  {group.skills.map((skill) => (
+                    <li
+                      key={skill}
+                      className="border border-line px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.1em] text-muted transition-colors hover:border-fg/40 hover:text-fg"
+                    >
+                      {skill}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </Reveal>
       </div>
     </section>
   );

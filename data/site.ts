@@ -37,7 +37,7 @@ export type EducationEntry = {
 
 export type Certification = { title: string; issuer?: string };
 
-export type SkillGroup = { label: string; skills: string[] };
+export type SkillGroup = { label: string; blurb: string; skills: string[] };
 
 export const site = {
   name: "Muhammad Farhan Hidayat",
@@ -63,7 +63,6 @@ export const navLinks: LinkItem[] = [
   { label: "Work", href: "#work" },
   { label: "Skills", href: "#skills" },
   { label: "Background", href: "#background" },
-  { label: "Contact", href: "#contact" },
 ];
 
 export const tools = [
@@ -99,6 +98,15 @@ export const focusPoints = [
 ];
 
 export const heroTags = ["Soroban", "Solana", "Security"];
+
+export const heroMeta = {
+  kicker: "Cybersecurity / Web3 / On-chain",
+  intro: "Hi there, I'm",
+  firstName: "Muhammad Farhan",
+  lastName: "Hidayat",
+  roles: ["Web3 Enthusiast", "On-chain Builder", "Security Student"],
+  target: "Open to internships & collabs",
+};
 
 export const projects: Project[] = [
   {
@@ -192,30 +200,39 @@ export const projects: Project[] = [
 export const skillGroups: SkillGroup[] = [
   {
     label: "Languages",
-    skills: ["TypeScript", "JavaScript", "Rust", "PHP", "Python", "Shell"],
-  },
-  {
-    label: "Frontend",
-    skills: ["Next.js App Router", "React 19", "Tailwind CSS v4", "HTML / CSS"],
+    blurb: "The languages I reach for, from contract logic to the interface.",
+    skills: ["TypeScript", "Rust", "Python", "JavaScript", "PHP", "Shell"],
   },
   {
     label: "Blockchain",
+    blurb: "Contracts and clients on three chains, with keys staying client-side.",
     skills: [
+      "NEAR NEP-141 / near-sdk",
       "Stellar Soroban contracts",
       "Solana web3.js",
-      "NEAR NEP-141 / near-sdk",
       "SPL Token / Token-2022",
       "Phantom & Solflare",
     ],
   },
   {
+    label: "Frontend",
+    blurb: "Fast interfaces that make on-chain state readable by humans.",
+    skills: ["Next.js App Router", "React 19", "Tailwind CSS v4", "HTML / CSS"],
+  },
+  {
     label: "Security",
+    blurb: "Studied defensively, applied to the things I deploy.",
     skills: [
       "Network observation",
       "Wireshark / nmap",
       "Social engineering",
       "Authority & multisig ops",
     ],
+  },
+  {
+    label: "Tooling",
+    blurb: "The plumbing between an idea and a running deployment.",
+    skills: ["Git & GitHub", "Linux CLI", "Vercel", "Cargo / npm", "AI coding agents"],
   },
 ];
 
@@ -235,7 +252,7 @@ export const education: EducationEntry[] = [
     program: "Cybersecurity Engineering",
     programEn: "Bachelor of Applied Science (S1 Terapan)",
     degree: "S1 Terapan",
-    period: "Sep 2026 to Sep 2030",
+    period: "Sep 2026 – Sep 2030",
     status: "Semester 1",
     current: true,
     coursework: [
@@ -249,7 +266,7 @@ export const education: EducationEntry[] = [
     program: "Rekayasa Perangkat Lunak",
     programEn: "Software Engineering",
     degree: "Vocational Diploma",
-    period: "2021 to 2024",
+    period: "2021 – 2024",
   },
 ];
 

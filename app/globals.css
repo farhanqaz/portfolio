@@ -1,20 +1,22 @@
 @import "tailwindcss";
 
 /* ------------------------------------------------------------------ */
-/* Design tokens: electric blue terminal palette (cyber + web3)        */
+/* Tokens: near-black editorial, mono labels, hairline rules            */
 /* ------------------------------------------------------------------ */
 @theme inline {
-  --color-ink: #04070a;
-  --color-surface: #080e11;
-  --color-line: #17272d;
-  --color-fg: #e3edf0;
-  --color-muted: #93a5ac;
-  --color-dim: #6f838a;
-  --color-accent: #4d9dff;
-  --color-signal: #ff6a5a;
+  --color-ink: #101113;
+  --color-surface: #15171a;
+  --color-surface-2: #1a1d20;
+  --color-line: #272a2e;
+  --color-line-2: #34383d;
+  --color-fg: #f2efe9;
+  --color-muted: #9c9a95;
+  --color-dim: #6d6a66;
+  --color-accent: #f2efe9;
+  --color-signal: #c8f26a;
 
-  --font-sans: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
 /* ------------------------------------------------------------------ */
@@ -26,7 +28,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 5.5rem;
+  scroll-padding-top: 7rem;
 }
 
 body {
@@ -38,16 +40,15 @@ body {
 }
 
 ::selection {
-  background-color: var(--color-accent);
+  background-color: var(--color-fg);
   color: var(--color-ink);
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-accent);
+  outline: 2px solid var(--color-fg);
   outline-offset: 3px;
 }
 
-/* Thin cool scrollbar */
 ::-webkit-scrollbar {
   width: 9px;
 }
@@ -55,39 +56,81 @@ body {
   background: var(--color-ink);
 }
 ::-webkit-scrollbar-thumb {
-  background: #1b2c33;
+  background: #2b2f33;
   border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #294049;
+  background: #3a3f45;
 }
 
 /* ------------------------------------------------------------------ */
-/* Utilities                                                           */
+/* Type utilities                                                      */
 /* ------------------------------------------------------------------ */
 @utility eyebrow {
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  font-weight: 400;
-  letter-spacing: 0.16em;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--color-muted);
 }
 
-/* Editorial display type: large, tight tracking, no gradient */
 @utility display {
-  font-weight: 500;
+  font-weight: 850;
   letter-spacing: -0.045em;
-  line-height: 0.9;
+  line-height: 0.86;
 }
 
-/* Reveal-on-scroll: progressive enhancement (visible without JS). */
+/* Second line of the name, stroked instead of filled */
+@utility outline-fg {
+  /* ghost line: solid but dimmed, cleaner than text-stroke at display sizes */
+  color: color-mix(in srgb, var(--color-fg) 20%, var(--color-ink));
+}
+
+/* Hairline that reads as paper, not as a card border */
+@utility rule {
+  border-top: 1px solid var(--color-line);
+}
+
+/* Small square markers used at section heads */
+@utility tick {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  background-color: var(--color-fg);
+}
+
+/* Underline that grows from the left on hover */
+.link-line {
+  position: relative;
+  display: inline-block;
+}
+.link-line::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  height: 1px;
+  width: 100%;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.link-line:hover::after,
+.link-line:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* ------------------------------------------------------------------ */
+/* Interaction                                                         */
+/* ------------------------------------------------------------------ */
 .reveal {
   opacity: 0;
-  transform: translateY(16px);
+  transform: translateY(18px);
   transition:
-    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: opacity, transform;
 }
 
@@ -111,27 +154,5 @@ body {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
-  }
-}
-
-/* ------------------------------------------------------------------ */
-/* Marquee                                                             */
-/* ------------------------------------------------------------------ */
-@keyframes marquee {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-  to {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
-.marquee-track {
-  animation: marquee var(--marquee-duration, 42s) linear infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .marquee-track {
-    animation: none;
   }
 }

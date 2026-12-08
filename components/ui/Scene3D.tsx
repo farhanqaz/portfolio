@@ -62,15 +62,16 @@ export function Scene3D({ className = "" }: { className?: string }) {
       group.rotation.set(0.62, 0.8, 0.18);
       scene.add(group);
       const scaleTarget = new THREE.Vector3(1, 1, 1);
+      group.scale.setScalar(1.38);
 
       // Three nested rings (gyroscope), each precessing on its own axis
       const linkGeometry = new THREE.TorusGeometry(0.92, 0.088, 28, 120);
       const linkMaterial = new THREE.MeshStandardMaterial({
-        color: 0xb9c8da,
+        color: 0xc6c8c5,
         roughness: 0.15,
         metalness: 0.96,
         envMapIntensity: 1.0,
-        emissive: 0x0a1f33,
+        emissive: 0x101112,
         emissiveIntensity: 0.55,
       });
 
@@ -95,15 +96,15 @@ export function Scene3D({ className = "" }: { className?: string }) {
       key.position.set(2.4, 2.6, 3);
       scene.add(key);
 
-      const bounce = new THREE.PointLight(0x2f7dff, 5, 12, 2);
+      const bounce = new THREE.PointLight(0x8f9599, 5, 12, 2);
       bounce.position.set(-2.2, -1.6, 1.6);
       scene.add(bounce);
 
-      const rim = new THREE.DirectionalLight(0x7fb6ff, 1.3);
+      const rim = new THREE.DirectionalLight(0xb9c3c7, 1.3);
       rim.position.set(-2.5, 1.2, -3);
       scene.add(rim);
 
-      const backGlow = new THREE.PointLight(0x4d9dff, 9, 9, 2);
+      const backGlow = new THREE.PointLight(0xd8dcd8, 8, 9, 2);
       backGlow.position.set(0.6, -0.4, -2.4);
       scene.add(backGlow);
 
@@ -213,7 +214,7 @@ export function Scene3D({ className = "" }: { className?: string }) {
         }
         group.rotation.z = 0.18 - current.x * 0.1;
 
-        const targetScale = hovering ? 1.045 : 1;
+        const targetScale = hovering ? 1.44 : 1.38;
         scaleTarget.setScalar(targetScale);
         group.scale.lerp(scaleTarget, 0.06);
 
