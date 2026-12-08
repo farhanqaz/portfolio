@@ -16,7 +16,7 @@ const geistMono = Geist_Mono({
 
 const title = "Muhammad Farhan Hidayat | Web3 Enthusiast & On-chain Builder";
 const description =
-  "Muhammad Farhan Hidayat (farhanqaz), self-taught developer building self-custodial products on NEAR, Stellar Soroban and Solana.";
+  "Muhammad Farhan Hidayat (farhanqaz), self-taught developer building self-custodial on-chain products.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://farhanqaz-portfolio.vercel.app"),

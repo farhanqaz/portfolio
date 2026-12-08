@@ -48,7 +48,7 @@ export const site = {
   location: "Magelang Tengah, Jawa Tengah",
   greeting: "Hello!",
   pitch:
-    "A self-taught developer turning blockchain ideas into shipped, self-custodial products on Stellar Soroban and Solana.",
+    "A self-taught developer turning blockchain ideas into shipped, self-custodial products across multiple chains.",
   availability: "Open to internships & collabs",
   email: "farhanhidayatqaz@gmail.com",
   links: {
@@ -82,8 +82,8 @@ export const stats = [
 ];
 
 export const aboutStatement = {
-  lead: "I build on Stellar and Solana.",
-  tail: "Contracts hold the rules, keys stay in your wallet, and fees show before you sign.",
+  lead: "I build on-chain products end to end.",
+  tail: "Contracts hold the rules, keys stay with the user, and fees show before anyone signs.",
 };
 
 export const aboutParagraphs: string[] = [
