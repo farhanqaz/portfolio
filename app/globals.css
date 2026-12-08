@@ -84,7 +84,7 @@ body {
 /* Second line of the name, stroked instead of filled */
 @utility outline-fg {
   /* ghost line: solid but dimmed, cleaner than text-stroke at display sizes */
-  color: color-mix(in srgb, var(--color-fg) 20%, var(--color-ink));
+  color: color-mix(in srgb, var(--color-fg) 28%, var(--color-ink));
 }
 
 /* Hairline that reads as paper, not as a card border */
