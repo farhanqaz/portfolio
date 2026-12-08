@@ -48,7 +48,7 @@ export const site = {
   location: "Magelang Tengah, Jawa Tengah",
   greeting: "Hello!",
   pitch:
-    "A self-taught developer turning blockchain ideas into shipped, self-custodial products across multiple chains.",
+    "A self-taught developer working across web3 and cybersecurity, turning on-chain ideas into products people can verify.",
   availability: "Open to internships & collabs",
   email: "farhanhidayatqaz@gmail.com",
   links: {
@@ -82,12 +82,13 @@ export const stats = [
 ];
 
 export const aboutStatement = {
-  lead: "I build on-chain products end to end.",
-  tail: "Contracts hold the rules, keys stay with the user, and fees show before anyone signs.",
+  lead: "I work across web3 and cybersecurity.",
+  tail: "Building on-chain products on several chains, with a security background that shapes how contracts, keys and risk are handled.",
 };
 
 export const aboutParagraphs: string[] = [
-  "Self-taught developer, studying cybersecurity formally. I learn by shipping: bootcamps, hackathons, and tools people actually use.",
+  "Self-taught developer, studying cybersecurity formally. I learn by shipping: bootcamps, hackathons, and tools people actually use across web3 and security work.",
+  "On the security side I work with network observation, traffic analysis and the attacker playbook, then apply that lens to the contracts and wallet flows I build.",
   "I study Cybersecurity Engineering (Bachelor of Applied Science) at Politeknik Artificial Intelligence Budi Mulia Dua, after a Software Engineering diploma at SMK Muhammadiyah 1 Muntilan.",
 ];
 
