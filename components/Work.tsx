@@ -1,6 +1,7 @@
 import { projects, type Project } from "@/data/site";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHead } from "@/components/ui/SectionHead";
+import { Scramble } from "@/components/ui/Scramble";
 
 function Card({ project, index }: { project: Project; index: number }) {
   const href = project.live ?? project.repo;
@@ -11,7 +12,7 @@ function Card({ project, index }: { project: Project; index: number }) {
       target="_blank"
       rel="noopener noreferrer"
       aria-label={`${project.name}, open ${project.live ? "live site" : "repository"} in a new tab`}
-      className="group flex h-full flex-col border border-line-2 bg-ink transition-colors hover:bg-surface"
+      className="lift group flex h-full flex-col border border-line-2 bg-ink hover:border-[#3f4247] hover:bg-surface"
     >
       <div className="relative flex h-[150px] items-end justify-between border-b border-line-2 bg-[linear-gradient(135deg,#17191c_0%,#101113_60%)] p-5">
         <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-dim">
@@ -25,7 +26,7 @@ function Card({ project, index }: { project: Project; index: number }) {
       <div className="flex flex-1 flex-col p-5">
         <div className="flex items-start justify-between gap-3">
           <h3 className="text-[19px] font-[650] tracking-[-0.02em] text-fg">
-            {project.name}
+            <Scramble text={project.name} />
           </h3>
           <span
             aria-hidden="true"

@@ -1,5 +1,6 @@
 import { aboutParagraphs, aboutStatement, focusPoints, stats } from "@/data/site";
 import { Reveal } from "@/components/ui/Reveal";
+import { CountUp } from "@/components/ui/CountUp";
 
 export function About() {
   return (
@@ -43,7 +44,7 @@ export function About() {
                 </span>
                 <div>
                   <dd className="text-[34px] font-[650] leading-none tracking-[-0.03em] text-fg">
-                    {stat.value}
+                    <CountUp value={Number(stat.value)} />
                   </dd>
                   <dt className="mt-2 font-mono text-[9px] uppercase tracking-[0.16em] text-dim">
                     {stat.label}

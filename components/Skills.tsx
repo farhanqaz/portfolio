@@ -27,7 +27,7 @@ export function Skills() {
                   : ""
               }
             >
-              <div className="group h-full bg-ink p-7 transition-colors hover:bg-surface sm:p-8">
+              <div className="group lift h-full bg-ink p-7 hover:bg-surface sm:p-8">
                 <div className="flex items-baseline justify-between">
                   <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-dim">
                     {String(i + 1).padStart(2, "0")} / Configure &amp; operate

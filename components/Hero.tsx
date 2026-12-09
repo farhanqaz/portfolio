@@ -1,6 +1,8 @@
 import { heroMeta, projects, site } from "@/data/site";
 import { Reveal } from "@/components/ui/Reveal";
 import { Scene3D } from "@/components/ui/Scene3D";
+import { Spotlight } from "@/components/ui/Spotlight";
+import { Magnetic } from "@/components/ui/Magnetic";
 
 function SocialIcon({ name }: { name: string }) {
   const paths: Record<string, string> = {
@@ -19,7 +21,8 @@ function SocialIcon({ name }: { name: string }) {
 
 export function Hero() {
   return (
-    <section id="top" aria-label="Introduction" className="pt-14">
+    <section id="top" aria-label="Introduction" className="relative overflow-hidden pt-14">
+      <Spotlight />
       <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
         <div className="grid gap-14 lg:grid-cols-[1fr_530px] lg:gap-[84px]">
           {/* Left */}
@@ -65,18 +68,20 @@ export function Hero() {
 
             <Reveal delay={190}>
               <div className="mt-9 flex flex-wrap items-center gap-3">
-                <a
-                  href="#work"
-                  className="group inline-flex items-center gap-3 rounded-[4px] bg-fg px-6 py-3 text-[13px] font-medium text-ink transition-opacity hover:opacity-90"
-                >
-                  Explore my work
-                  <span
-                    aria-hidden="true"
-                    className="transition-transform duration-300 group-hover:translate-y-0.5"
+                <Magnetic strength={5}>
+                  <a
+                    href="#work"
+                    className="group inline-flex items-center gap-3 rounded-[4px] bg-fg px-6 py-3 text-[13px] font-medium text-ink transition-opacity hover:opacity-90"
                   >
-                    &#8595;
-                  </span>
-                </a>
+                    Explore my work
+                    <span
+                      aria-hidden="true"
+                      className="transition-transform duration-300 group-hover:translate-y-0.5"
+                    >
+                      &#8595;
+                    </span>
+                  </a>
+                </Magnetic>
                 <a
                   href="#contact"
                   className="group inline-flex items-center gap-3 rounded-[4px] border border-line-2 px-6 py-3 text-[13px] text-fg transition-colors hover:border-fg/40"
@@ -124,11 +129,20 @@ export function Hero() {
                 </li>
               </ul>
             </Reveal>
+
+            <Reveal delay={250}>
+              <div className="mt-12 flex items-center gap-3 border-t border-line pt-5 lg:mt-16">
+                <span className="dot-live h-1.5 w-1.5 rounded-full bg-signal" />
+                <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
+                  {heroMeta.target}
+                </p>
+              </div>
+            </Reveal>
           </div>
 
           {/* Right: layered portrait card */}
           <Reveal delay={120} className="relative mx-auto w-full max-w-[530px]">
-            <div className="relative">
+            <div className="float-card relative">
               <div
                 aria-hidden="true"
                 className="absolute left-2 top-2 h-full w-full border border-[#3a3b3f]"
