@@ -4,11 +4,11 @@ import { SectionHead } from "@/components/ui/SectionHead";
 
 export function Skills() {
   return (
-    <section id="skills" aria-labelledby="skills-title" className="scroll-mt-28">
-      <div className="mx-auto max-w-[1240px] px-5 py-16 sm:px-8 sm:py-24">
+    <section id="skills" aria-labelledby="skills-title" className="scroll-mt-24">
+      <div className="mx-auto max-w-[1280px] px-5 py-20 sm:px-0 sm:py-28">
         <Reveal>
           <SectionHead
-            index="03"
+            index="02"
             label="Capabilities"
             note="configure / operate / ship"
             title="From contract logic to the interface someone actually signs."
@@ -16,42 +16,48 @@ export function Skills() {
           />
         </Reveal>
 
-        <Reveal delay={60}>
-          <div className="mt-10 grid border-l border-t border-line sm:grid-cols-2">
-            {skillGroups.map((group, i) => (
-              <div
-                key={group.label}
-                className={`border-b border-r border-line p-6 sm:p-8 ${
-                  i === skillGroups.length - 1 ? "sm:col-span-2" : ""
-                }`}
-              >
-                <div className="flex items-baseline justify-between gap-4">
+        <div className="mt-12 grid gap-px border border-line-2 bg-line-2 sm:grid-cols-2">
+          {skillGroups.map((group, i) => (
+            <Reveal
+              key={group.label}
+              delay={i * 40}
+              className={
+                i === skillGroups.length - 1 && skillGroups.length % 2 === 1
+                  ? "sm:col-span-2"
+                  : ""
+              }
+            >
+              <div className="group h-full bg-ink p-7 transition-colors hover:bg-surface sm:p-8">
+                <div className="flex items-baseline justify-between">
                   <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-dim">
-                    {String(i + 1).padStart(2, "0")} / {group.label}
+                    {String(i + 1).padStart(2, "0")} / Configure &amp; operate
                   </p>
                   <span className="font-mono text-[9px] text-dim">
                     {String(group.skills.length).padStart(2, "0")}
                   </span>
                 </div>
 
-                <h3 className="mt-5 text-[22px] font-semibold tracking-[-0.025em] text-fg sm:text-[26px]">
-                  {group.blurb}
+                <h3 className="mt-6 text-[24px] font-[650] tracking-[-0.02em] text-fg">
+                  {group.label}
                 </h3>
+                <p className="mt-2 max-w-sm text-[13px] leading-relaxed text-muted">
+                  {group.blurb}
+                </p>
 
-                <ul className="mt-6 flex flex-wrap gap-2">
+                <ul className="mt-6 flex flex-wrap gap-x-3 gap-y-2">
                   {group.skills.map((skill) => (
                     <li
                       key={skill}
-                      className="border border-line px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.1em] text-muted transition-colors hover:border-fg/40 hover:text-fg"
+                      className="border border-line px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.08em] text-muted transition-colors group-hover:border-line-2 group-hover:text-fg/80"
                     >
                       {skill}
                     </li>
                   ))}
                 </ul>
               </div>
-            ))}
-          </div>
-        </Reveal>
+            </Reveal>
+          ))}
+        </div>
       </div>
     </section>
   );

@@ -106,6 +106,8 @@ export const heroMeta = {
   firstName: "Muhammad Farhan",
   lastName: "Hidayat",
   roles: ["Web3 Enthusiast", "On-chain Builder", "Security Student"],
+  tagline:
+    "Building on-chain products. Studying security. Shipping in public.",
   target: "Open to internships & collabs",
 };
 
