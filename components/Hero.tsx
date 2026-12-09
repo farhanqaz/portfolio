@@ -47,13 +47,12 @@ export function Hero() {
 
             <Reveal delay={130}>
               <ul className="mt-8 flex flex-wrap items-center gap-x-2 gap-y-1 text-[14px] text-fg/90">
-                {heroMeta.roles.map((role, i) => (
+                {heroMeta.roles.map((role) => (
                   <li key={role} className="flex items-center gap-2">
-                    {i > 0 ? (
-                      <span aria-hidden="true" className="text-dim">
-                        &middot;
-                      </span>
-                    ) : null}
+                    <span
+                      aria-hidden="true"
+                      className="h-1 w-1 rounded-full bg-dim"
+                    />
                     {role}
                   </li>
                 ))}
